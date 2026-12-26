@@ -1,0 +1,22 @@
+{
+  "name": "sql-join-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SQL visual join lab: run INNER, LEFT, RIGHT and FULL joins on sample JSON data and see which rows match, pad with NULL or drop.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/sql-join-studio/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/sql-join-studio.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:python": "python3 -m unittest backend.test_api"
+  }
+}

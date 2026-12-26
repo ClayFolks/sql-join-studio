@@ -1,0 +1,158 @@
+{
+  "note": "Small made-up sample tables. Some keys are missing or orphaned on purpose so every join type gives a different result.",
+  "datasets": [
+    {
+      "id": "cafe",
+      "name": "Café orders",
+      "left": "customers",
+      "right": "orders",
+      "leftKey": "id",
+      "rightKey": "customer_id",
+      "tables": {
+        "customers": [
+          { "id": 1, "name": "Ana", "city": "Lisbon" },
+          { "id": 2, "name": "Ben", "city": "Oslo" },
+          { "id": 3, "name": "Chloe", "city": "Paris" },
+          { "id": 4, "name": "Dev", "city": "Pune" },
+          { "id": 5, "name": "Emi", "city": "Kyoto" }
+        ],
+        "orders": [
+          { "order_id": 101, "customer_id": 1, "drink_id": 1, "qty": 2 },
+          { "order_id": 102, "customer_id": 1, "drink_id": 3, "qty": 1 },
+          { "order_id": 103, "customer_id": 3, "drink_id": 2, "qty": 1 },
+          { "order_id": 104, "customer_id": 5, "drink_id": 1, "qty": 3 },
+          { "order_id": 105, "customer_id": null, "drink_id": 2, "qty": 1 },
+          { "order_id": 106, "customer_id": 9, "drink_id": 3, "qty": 2 }
+        ],
+        "drinks": [
+          { "id": 1, "drink": "Flat white", "price": 4.5 },
+          { "id": 2, "drink": "Matcha latte", "price": 5.25 },
+          { "id": 3, "drink": "Cold brew", "price": 4.75 },
+          { "id": 4, "drink": "Chai", "price": 4.25 }
+        ]
+      },
+      "queries": [
+        { "label": "Who ordered what (3 tables)", "sql": "SELECT c.name, d.drink, o.qty, o.qty * d.price AS total\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN drinks d ON d.id = o.drink_id\nORDER BY total DESC" },
+        { "label": "Spend per customer, including zero", "sql": "SELECT c.name, COUNT(o.order_id) AS orders, COALESCE(SUM(o.qty * d.price), 0) AS spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nLEFT JOIN drinks d ON d.id = o.drink_id\nGROUP BY c.name\nORDER BY spent DESC, c.name" },
+        { "label": "Drinks nobody ordered", "sql": "SELECT d.drink\nFROM drinks d\nLEFT JOIN orders o ON o.drink_id = d.id\nWHERE o.order_id IS NULL" }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Record shelf",
+      "left": "artists",
+      "right": "albums",
+      "leftKey": "id",
+      "rightKey": "artist_id",
+      "tables": {
+        "artists": [
+          { "id": 1, "artist": "Paper Lanterns", "country": "Japan" },
+          { "id": 2, "artist": "Low Tide", "country": "Portugal" },
+          { "id": 3, "artist": "Kilowatt", "country": "Germany" },
+          { "id": 4, "artist": "Nora Vale", "country": "Canada" },
+          { "id": 5, "artist": "The Understudies", "country": "Ireland" }
+        ],
+        "albums": [
+          { "album_id": 11, "artist_id": 1, "title": "First Light", "year": 2016 },
+          { "album_id": 12, "artist_id": 1, "title": "Origami", "year": 2019 },
+          { "album_id": 13, "artist_id": 1, "title": "Night Market", "year": 2023 },
+          { "album_id": 14, "artist_id": 2, "title": "Salt", "year": 2018 },
+          { "album_id": 15, "artist_id": 4, "title": "Open Window", "year": 2021 },
+          { "album_id": 16, "artist_id": 8, "title": "Untitled Demo", "year": 2009 },
+          { "album_id": 17, "artist_id": null, "title": "Various: Rain Mix", "year": 2020 }
+        ]
+      },
+      "queries": [
+        { "label": "Albums per artist", "sql": "SELECT a.artist, COUNT(b.album_id) AS albums, MAX(b.year) AS latest\nFROM artists a\nLEFT JOIN albums b ON b.artist_id = a.id\nGROUP BY a.artist\nORDER BY albums DESC, a.artist" },
+        { "label": "Since 2018 only", "sql": "SELECT a.artist, b.title, b.year\nFROM artists a\nJOIN albums b ON b.artist_id = a.id\nWHERE b.year >= 2018\nORDER BY b.year" },
+        { "label": "Filter in ON, not WHERE", "sql": "SELECT a.artist, b.title\nFROM artists a\nLEFT JOIN albums b\n  ON b.artist_id = a.id AND b.year >= 2020" }
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Tool library",
+      "left": "tools",
+      "right": "loans",
+      "leftKey": "tool_id",
+      "rightKey": "tool_id",
+      "tables": {
+        "tools": [
+          { "tool_id": "T1", "tool": "Cordless drill", "kind": "Power" },
+          { "tool_id": "T2", "tool": "Tile cutter", "kind": "Hand" },
+          { "tool_id": "T3", "tool": "Pressure washer", "kind": "Power" },
+          { "tool_id": "T4", "tool": "Stud finder", "kind": "Measure" },
+          { "tool_id": "T5", "tool": "Pipe wrench", "kind": "Hand" },
+          { "tool_id": "T6", "tool": "Laser level", "kind": "Measure" }
+        ],
+        "loans": [
+          { "loan": 1, "tool_id": "T1", "borrower": "Priya", "days": 3 },
+          { "loan": 2, "tool_id": "T3", "borrower": "Marcus", "days": 1 },
+          { "loan": 3, "tool_id": "T1", "borrower": "Sofia", "days": 5 },
+          { "loan": 4, "tool_id": "T6", "borrower": "Priya", "days": 2 },
+          { "loan": 5, "tool_id": "T9", "borrower": "Owen", "days": 4 }
+        ]
+      },
+      "queries": [
+        { "label": "Never borrowed", "sql": "SELECT t.tool, t.kind\nFROM tools t\nLEFT JOIN loans l ON l.tool_id = t.tool_id\nWHERE l.loan IS NULL" },
+        { "label": "Days out by kind", "sql": "SELECT t.kind, SUM(l.days) AS days_out\nFROM tools t\nJOIN loans l ON l.tool_id = t.tool_id\nGROUP BY t.kind\nORDER BY days_out DESC" }
+      ]
+    },
+    {
+      "id": "plants",
+      "name": "Plant care",
+      "left": "plants",
+      "right": "waterings",
+      "leftKey": "id",
+      "rightKey": "plant_id",
+      "tables": {
+        "plants": [
+          { "id": 1, "plant": "Fern", "room": "Bathroom" },
+          { "id": 2, "plant": "Monstera", "room": "Living room" },
+          { "id": 3, "plant": "Cactus", "room": "Desk" },
+          { "id": 4, "plant": "Basil", "room": "Kitchen" }
+        ],
+        "waterings": [
+          { "day": "Mon", "plant_id": 1, "ml": 250 },
+          { "day": "Tue", "plant_id": 4, "ml": 150 },
+          { "day": "Wed", "plant_id": 1, "ml": 250 },
+          { "day": "Thu", "plant_id": 2, "ml": 400 },
+          { "day": "Fri", "plant_id": 4, "ml": 150 },
+          { "day": "Sat", "plant_id": 1, "ml": 200 },
+          { "day": "Sun", "plant_id": 7, "ml": 300 }
+        ]
+      },
+      "queries": [
+        { "label": "Water per plant", "sql": "SELECT p.plant, COUNT(w.day) AS times, SUM(w.ml) AS total_ml\nFROM plants p\nLEFT JOIN waterings w ON w.plant_id = p.id\nGROUP BY p.plant\nORDER BY total_ml DESC" },
+        { "label": "Watered more than once", "sql": "SELECT p.plant, COUNT(*) AS times\nFROM plants p\nJOIN waterings w ON w.plant_id = p.id\nGROUP BY p.plant\nHAVING COUNT(*) > 1" }
+      ]
+    },
+    {
+      "id": "trains",
+      "name": "Train board",
+      "left": "stations",
+      "right": "departures",
+      "leftKey": "code",
+      "rightKey": "to_code",
+      "tables": {
+        "stations": [
+          { "code": "ALD", "station": "Alder Bay", "platforms": 4 },
+          { "code": "BRK", "station": "Brookfield", "platforms": 2 },
+          { "code": "CNM", "station": "Cinnamon Hill", "platforms": 6 },
+          { "code": "DUN", "station": "Dunmore", "platforms": 3 }
+        ],
+        "departures": [
+          { "train": "R10", "leaves": "08:05", "to_code": "BRK" },
+          { "train": "R12", "leaves": "08:20", "to_code": "CNM" },
+          { "train": "R14", "leaves": "08:40", "to_code": "BRK" },
+          { "train": "X30", "leaves": "09:00", "to_code": "ZZZ" },
+          { "train": "R18", "leaves": "09:15", "to_code": "ALD" },
+          { "train": "X44", "leaves": "09:30", "to_code": null }
+        ]
+      },
+      "queries": [
+        { "label": "The full board", "sql": "SELECT d.leaves, d.train, COALESCE(s.station, 'Check desk') AS destination\nFROM stations s\nRIGHT JOIN departures d ON d.to_code = s.code\nORDER BY d.leaves" },
+        { "label": "Trains per station", "sql": "SELECT s.station, COUNT(d.train) AS trains\nFROM stations s\nLEFT JOIN departures d ON d.to_code = s.code\nGROUP BY s.station\nORDER BY trains DESC, s.station" }
+      ]
+    }
+  ]
+}
