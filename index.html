@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQL Join Studio: see what every join keeps and drops</title>
+<meta name="description" content="Run SQL joins on sample data and see which rows match, which are padded with NULL and which are dropped.">
+<meta name="theme-color" content="#211d3f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>SQL Join Studio</h1>
+  <label class="pick">Dataset <select id="dataset"></select></label>
+  <span id="pro-slot"></span>
+</header>
+
+<main>
+  <div class="joins" id="joins" role="group" aria-label="Join type"></div>
+
+  <section class="stage" aria-labelledby="summary">
+    <p id="summary" class="summary" role="status"></p>
+    <div class="diagram" id="diagram">
+      <div class="side left" id="leftTable"></div>
+      <div class="gap" aria-hidden="true"></div>
+      <div class="side right" id="rightTable"></div>
+      <svg id="links" aria-hidden="true"></svg>
+    </div>
+    <div class="under">
+      <ul class="key">
+        <li><i class="k-match"></i>Matched</li>
+        <li><i class="k-null"></i>Kept, padded with NULL</li>
+        <li><i class="k-drop"></i>Dropped</li>
+      </ul>
+      <label class="pick" id="pairPick" hidden>Showing <select id="pair"></select></label>
+      <div class="stepper">
+        <button type="button" id="stepBtn">Step through rows</button>
+        <span id="stepNav" hidden>
+          <button type="button" id="prev">Back</button>
+          <button type="button" id="next" class="primary">Next row</button>
+          <button type="button" id="done">Show all</button>
+        </span>
+      </div>
+    </div>
+    <p id="stepText" class="step-text" role="status" hidden></p>
+  </section>
+
+  <div class="work">
+    <section class="panel" aria-labelledby="sqlHead">
+      <div class="head"><h2 id="sqlHead">Query</h2><span id="sqlState"></span></div>
+      <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query" rows="7"></textarea>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="run" class="primary">Run query</button>
+        <button type="button" id="copy">Copy SQL</button>
+      </div>
+      <div class="examples"><h3>Try on this dataset</h3><div id="examples"></div></div>
+    </section>
+    <section class="panel" aria-labelledby="resHead">
+      <div class="head"><h2 id="resHead">Result</h2><span id="count"></span></div>
+      <div class="scroll" id="result" tabindex="0" aria-label="Result table"></div>
+      <div class="actions">
+        <button type="button" id="csv">Export CSV</button>
+        <button type="button" id="json">Export JSON</button>
+        <span id="note" role="status"></span>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel quiz" id="quiz" aria-labelledby="quizHead">
+    <div class="head"><h2 id="quizHead">How many rows come back?</h2><span id="score"></span></div>
+    <div id="quizBody"></div>
+  </section>
+
+  <section class="panel own" id="own" aria-labelledby="ownHead">
+    <h2 id="ownHead">Join your own JSON</h2>
+    <p>Paste two JSON arrays, for example two API responses. They stay in this browser.</p>
+    <form id="ownForm">
+      <div class="two">
+        <fieldset><legend>Left table</legend>
+          <label>Name <input id="lName" value="users" maxlength="40" required></label>
+          <label>Rows (JSON array) <textarea id="lRows" rows="6" spellcheck="false">[{"id": 1, "user": "Kai"}, {"id": 2, "user": "Lena"}, {"id": 3, "user": "Omar"}]</textarea></label>
+        </fieldset>
+        <fieldset><legend>Right table</legend>
+          <label>Name <input id="rName" value="posts" maxlength="40" required></label>
+          <label>Rows (JSON array) <textarea id="rRows" rows="6" spellcheck="false">[{"post": "Hello", "user_id": 1}, {"post": "Lost", "user_id": 7}, {"post": "Again", "user_id": 1}]</textarea></label>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary">Join these tables</button>
+        <span id="keyPick" hidden>
+          <label class="pick">Match <select id="lKey"></select></label>
+          <label class="pick">to <select id="rKey"></select></label>
+        </span>
+      </div>
+      <p id="ownError" class="error" role="alert" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Sample data is made up. Queries run in your browser and nothing is uploaded.</p>
+  <p>Copyright (c) 2026 ClayFolks. MIT License.</p>
+</footer>
+<script src="license-core.js"></script>
+<script src="pro-gate.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
