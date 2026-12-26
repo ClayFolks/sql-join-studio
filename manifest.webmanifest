@@ -1,13 +1,13 @@
 {
   "name": "SQL Join Studio",
   "short_name": "Join Studio",
-  "description": "SQL visual join lab: run INNER, LEFT, RIGHT and FULL joins on sample JSON data and see which rows match, pad with NULL or drop. Made by Farbod Yekta.",
+  "description": "Professional in-browser SQLite workspace: multi-tab SQL editor, schema explorer, enterprise datasets, CSV/JSON import, join diagnostics and query plans. Made by Farbod Yekta.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f4fa",
-  "theme_color": "#211d3f",
+  "background_color": "#0f141b",
+  "theme_color": "#0f141b",
   "categories": [
     "education",
     "developer"
