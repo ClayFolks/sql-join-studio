@@ -14,7 +14,7 @@ const show = (v: Value) => (v === null ? "NULL" : typeof v === "number" ? String
 function Chip({ label, on, locked, onPress }: { label: string; on: boolean; locked: boolean; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityHint={locked ? "Pro feature" : undefined} onPress={onPress} style={[s.chip, on && s.chipOn]}>
-      <Text style={[s.chipText, on && s.chipTextOn]}>{label}{locked ? " \u{1F512}" : ""}</Text>
+      <Text style={[s.chipText, on && s.chipTextOn]}>{label}{locked ? " · Pro" : ""}</Text>
     </Pressable>
   );
 }

@@ -1,81 +1,164 @@
 -- Made by Farbod Yekta.
 -- SQLite schema for the sample data in data/datasets.json.
 -- There are no FOREIGN KEY constraints on purpose: some keys are NULL or point at
--- rows that do not exist, so that RIGHT and FULL joins have something to show.
+-- rows that do not exist, so that outer and anti-joins have something to show.
 
+-- E-Commerce Orders & Fulfillment
 CREATE TABLE customers (
-  id   INTEGER PRIMARY KEY,
-  name TEXT NOT NULL,
-  city TEXT NOT NULL
+  customer_id            INTEGER,
+  full_name              TEXT,
+  email                  TEXT,
+  city                   TEXT,
+  region                 TEXT,
+  country                TEXT,
+  segment                TEXT,
+  signup_date            TEXT
 );
 
 CREATE TABLE orders (
-  order_id    INTEGER PRIMARY KEY,
-  customer_id INTEGER,            -- NULL = walk-in, 9 = deleted customer
-  drink_id    INTEGER,
-  qty         INTEGER NOT NULL CHECK (qty > 0)
+  order_id               INTEGER,
+  customer_id            INTEGER,
+  order_date             TEXT,
+  status                 TEXT,
+  channel                TEXT
 );
 
-CREATE TABLE drinks (
-  id    INTEGER PRIMARY KEY,
-  drink TEXT NOT NULL,
-  price REAL NOT NULL
+CREATE TABLE order_items (
+  item_id                INTEGER,
+  order_id               INTEGER,
+  product_id             TEXT,
+  quantity               INTEGER,
+  unit_price             REAL
 );
 
-CREATE TABLE artists (
-  id      INTEGER PRIMARY KEY,
-  artist  TEXT NOT NULL,
-  country TEXT NOT NULL
+CREATE TABLE products (
+  product_id             TEXT,
+  product_name           TEXT,
+  category               TEXT,
+  unit_price             REAL,
+  stock_qty              INTEGER
 );
 
-CREATE TABLE albums (
-  album_id  INTEGER PRIMARY KEY,
-  artist_id INTEGER,
-  title     TEXT NOT NULL,
-  year      INTEGER NOT NULL
+CREATE TABLE shipments (
+  shipment_id            INTEGER,
+  order_id               INTEGER,
+  carrier                TEXT,
+  shipped_date           TEXT,
+  delivered_date         TEXT,
+  shipping_cost          REAL
 );
 
-CREATE TABLE tools (
-  tool_id TEXT PRIMARY KEY,
-  tool    TEXT NOT NULL,
-  kind    TEXT NOT NULL
+
+-- SaaS Subscriptions & Invoices
+CREATE TABLE accounts (
+  account_id             INTEGER,
+  company                TEXT,
+  industry               TEXT,
+  country                TEXT,
+  owner                  TEXT,
+  created_at             TEXT
 );
 
-CREATE TABLE loans (
-  loan     INTEGER PRIMARY KEY,
-  tool_id  TEXT,
-  borrower TEXT NOT NULL,
-  days     INTEGER NOT NULL
+CREATE TABLE plans (
+  plan_id                TEXT,
+  plan_name              TEXT,
+  billing_cycle          TEXT,
+  list_price             REAL,
+  seat_limit             INTEGER
 );
 
-CREATE TABLE plants (
-  id    INTEGER PRIMARY KEY,
-  plant TEXT NOT NULL,
-  room  TEXT NOT NULL
+CREATE TABLE subscriptions (
+  subscription_id        INTEGER,
+  account_id             INTEGER,
+  plan_id                TEXT,
+  status                 TEXT,
+  seats                  INTEGER,
+  mrr                    REAL,
+  started_on             TEXT,
+  canceled_on            TEXT
 );
 
-CREATE TABLE waterings (
-  day      TEXT NOT NULL,
-  plant_id INTEGER,
-  ml       INTEGER NOT NULL
+CREATE TABLE invoices (
+  invoice_id             INTEGER,
+  subscription_id        INTEGER,
+  issued_on              TEXT,
+  amount                 REAL,
+  status                 TEXT,
+  paid_on                TEXT
 );
 
-CREATE TABLE stations (
-  code      TEXT PRIMARY KEY,
-  station   TEXT NOT NULL,
-  platforms INTEGER NOT NULL
+CREATE TABLE payments (
+  payment_id             INTEGER,
+  invoice_id             INTEGER,
+  paid_on                TEXT,
+  amount                 REAL,
+  method                 TEXT
 );
 
-CREATE TABLE departures (
-  train   TEXT PRIMARY KEY,
-  leaves  TEXT NOT NULL,
-  to_code TEXT
+
+-- Clinic Patients & Appointments
+CREATE TABLE patients (
+  patient_id             INTEGER,
+  full_name              TEXT,
+  birth_year             INTEGER,
+  sex                    TEXT,
+  insurer                TEXT,
+  primary_provider_id    INTEGER,
+  registered_on          TEXT
 );
 
--- Joins look rows up by these columns.
-CREATE INDEX orders_customer   ON orders (customer_id);
-CREATE INDEX orders_drink      ON orders (drink_id);
-CREATE INDEX albums_artist     ON albums (artist_id);
-CREATE INDEX loans_tool        ON loans (tool_id);
-CREATE INDEX waterings_plant   ON waterings (plant_id);
-CREATE INDEX departures_target ON departures (to_code);
+CREATE TABLE providers (
+  provider_id            INTEGER,
+  provider_name          TEXT,
+  specialty              TEXT,
+  department             TEXT
+);
+
+CREATE TABLE appointments (
+  appointment_id         INTEGER,
+  patient_id             INTEGER,
+  provider_id            INTEGER,
+  appointment_date       TEXT,
+  start_time             TEXT,
+  reason                 TEXT,
+  status                 TEXT
+);
+
+CREATE TABLE encounters (
+  encounter_id           INTEGER,
+  appointment_id         INTEGER,
+  diagnosis_code         TEXT,
+  duration_min           INTEGER,
+  billed_amount          REAL
+);
+
+
+-- HR Employees & Payroll
+CREATE TABLE departments (
+  department_id          INTEGER,
+  department_name        TEXT,
+  location               TEXT,
+  cost_center            TEXT
+);
+
+CREATE TABLE employees (
+  employee_id            INTEGER,
+  full_name              TEXT,
+  department_id          INTEGER,
+  job_title              TEXT,
+  manager_id             INTEGER,
+  hire_date              TEXT,
+  employment_type        TEXT,
+  status                 TEXT
+);
+
+CREATE TABLE payroll (
+  payroll_id             INTEGER,
+  employee_id            INTEGER,
+  pay_period             TEXT,
+  gross_pay              REAL,
+  tax_withheld           REAL,
+  benefits               REAL,
+  net_pay                REAL
+);
+

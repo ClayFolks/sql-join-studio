@@ -1,6 +1,6 @@
 # SQL Join Studio
 
-See what a SQL join keeps, pads and drops. Pick a join, and lines connect the matching rows while the result table fills in beside them.
+A professional SQLite workspace that runs in the browser. Write and run real SQL against enterprise sample databases, browse schemas and tables, import your own CSV or JSON files, and inspect exactly how a join matches, drops or multiplies rows.
 
 **Live app:** https://clayfolks.github.io/sql-join-studio/
 
@@ -8,29 +8,37 @@ See what a SQL join keeps, pads and drops. Pick a join, and lines connect the ma
 
 | Part | Built with |
 | --- | --- |
-| Web app (PWA) | HTML5, CSS3, JavaScript, no build step |
+| Web app (PWA) | HTML5, CSS3, JavaScript (ES modules), no build step |
+| In-browser database | SQLite compiled to WebAssembly (sql.js, bundled in `web/vendor`) |
 | Mobile app | TypeScript, React Native (Expo) |
-| Database | SQL, SQLite |
+| Database scripts | SQL, SQLite |
 | SQLite API and CLI | Python, FastAPI |
 | REST API | Node.js |
 | Sample data | JSON |
 
 ## What it does
 
-- Draws INNER, LEFT, RIGHT and FULL joins row by row, plus left-only and right-only (anti-joins)
-- Shows unmatched rows as padded with NULL or crossed out, so you can see why a row is missing
-- Runs your own SELECT queries: several joins, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT and common functions
-- Links every result row back to the source rows behind it, even through GROUP BY
-- Walks through a join one row at a time and explains each decision
-- Quizzes you on row counts and shows the arithmetic
-- Joins two JSON arrays you paste in, and exports results as CSV or JSON
+- Runs real SQLite in the browser, fully offline: `SELECT`, `INNER`, `LEFT`, `RIGHT`, `FULL OUTER`, `CROSS` and self joins, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `DISTINCT`, `CASE WHEN`, aggregates, window functions, CTEs (`WITH`), subqueries, `CREATE TABLE`, `INSERT`, `UPDATE`, `DELETE` and `EXPLAIN QUERY PLAN`
+- Multi-tab SQL editor with line numbers, Ctrl/Cmd+Enter to run, run selection, a SQL formatter, query history and saved snippets
+- Schema explorer with row counts and columns, plus a table browser with paging, column types and table definitions
+- Four enterprise datasets: E-Commerce Orders & Fulfillment, SaaS Subscriptions & Invoices, Clinic Patients & Appointments, HR Employees & Payroll
+- Custom table builder and CSV/JSON importer (file picker or drag and drop)
+- Join diagnostics and row lineage: matched pairs, left-only and right-only unmatched rows, NULL keys, orphan keys, fan-out and duplicate-key warnings, cardinality, execution time and the query plan
+- Query plan panel with observations about full scans, automatic indexes and temporary B-trees
+- Exports results as CSV, JSON, Markdown or SQL INSERT statements
+- Saves workspaces (tabs, dataset and custom tables) in this browser
+- Dark graphite theme by default, with a light theme; keyboard shortcuts throughout
 - Installs as an app and works offline
 
-## How it works
+## Keyboard shortcuts
 
-`web/core.js` is a small SQL engine written for this project. It handles NULL the way a database does, and it remembers where each row came from, which is what the diagram draws. The test suite runs over 60 queries through this engine and through real SQLite and expects the same rows.
-
-Two limits to know about: subqueries and UNION are not supported in the browser engine, and `/` always gives a decimal answer, while SQLite rounds down when both numbers are whole. The Python API runs real SQLite and has neither limit.
+| Shortcut | Action |
+| --- | --- |
+| Ctrl/Cmd + Enter | Run the query (or the selection) |
+| Ctrl/Cmd + Shift + F | Format SQL |
+| Ctrl/Cmd + Shift + E | Explain query plan |
+| Ctrl/Cmd + Alt + T | New query tab |
+| Ctrl/Cmd + S | Save the current query as a snippet |
 
 ## Run it
 
@@ -40,7 +48,7 @@ npm test         # needs python3 for the SQLite comparison
 npm run sync     # after editing data/ or web/core.js
 ```
 
-No packages to install for the web app or REST API (Node 20 or newer).
+No packages to install for the web app or REST API (Node 20 or newer). The SQLite WebAssembly build is committed under `web/vendor`, so the web app has no CDN dependency.
 
 ### REST API (Node.js)
 
@@ -48,16 +56,18 @@ No packages to install for the web app or REST API (Node 20 or newer).
 | --- | --- | --- |
 | GET | `/api/health` | |
 | GET | `/api/datasets` | |
-| GET | `/api/joins` | `?dataset=cafe` |
-| GET | `/api/join` | `?dataset=cafe&type=full` |
-| POST | `/api/query` | `{ "dataset": "cafe", "sql": "SELECT ..." }` |
+| GET | `/api/joins` | `?dataset=ecommerce` |
+| GET | `/api/join` | `?dataset=ecommerce&type=full` |
+| POST | `/api/query` | `{ "dataset": "ecommerce", "sql": "SELECT ..." }` |
+
+The Node.js API and the mobile app share `web/core.js`, a small SELECT engine that remembers which source rows made each result row. The browser app uses SQLite itself through WebAssembly.
 
 ### SQLite in the terminal (Python)
 
 Needs SQLite 3.39 or newer. No packages to install.
 
 ```bash
-python3 backend/cli.py "SELECT * FROM customers FULL JOIN orders ON orders.customer_id = customers.id"
+python3 backend/cli.py "SELECT * FROM customers FULL JOIN orders ON orders.customer_id = customers.customer_id"
 python3 backend/cli.py --file sql/queries.sql
 ```
 
@@ -83,8 +93,8 @@ npm start
 ## Layout
 
 ```
-web/      installable web app and the SQL engine
-data/     sample tables as JSON
+web/      installable web app, SQLite WebAssembly build and the shared SELECT engine
+data/     enterprise sample tables as JSON
 sql/      SQLite schema and a tour of joins
 backend/  Python: FastAPI service and CLI on real SQLite
 api/      Node.js REST API
@@ -94,11 +104,15 @@ tests/    engine, API and SQLite comparison tests
 
 ## Free vs. Pro
 
-The free preview covers about 25% of the features: INNER and LEFT joins on the café dataset, with the row diagram, the generated SQL and the result table. Pro unlocks RIGHT, FULL and anti-joins, four more datasets, your own SQL, the row-by-row walkthrough, the quiz, your own JSON, and exports.
+The free preview includes the E-Commerce dataset, the SQL editor, the schema explorer and the table browser. Pro unlocks the other three datasets, CSV and JSON import, CSV, JSON, Markdown and SQL INSERT export, unlimited saved workspaces, query plans, and join diagnostics with row lineage.
 
 - [$29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94): unlocks Pro here and in the other ClayFolks Pro apps
 
 To activate, click **Unlock Pro** in the app and paste your license key. The key is checked on your device.
+
+## Third-party software
+
+sql.js (SQLite compiled to WebAssembly) is MIT licensed; see `web/vendor/SQLJS-LICENSE.txt`.
 
 ## License
 

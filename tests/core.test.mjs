@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { run, parse, JOINS, joinSql, joinCounts, joinSteps, quizRound, importRows, guessKeys, toCsv, SqlError } from "../web/core.js";
 
 const { datasets } = JSON.parse(readFileSync(new URL("../data/datasets.json", import.meta.url)));
-const cafe = datasets[0].tables;
+const cafe = datasets[0].tables; // E-Commerce Orders & Fulfillment
 const rows = (sql, t = cafe) => run(sql, t).rows;
 const fails = (sql, re) => assert.throws(() => run(sql, cafe), (e) => e instanceof SqlError && re.test(e.message));
 
@@ -18,29 +18,34 @@ test("row counts, SQL and the step-by-step walk agree for every join", () => {
 });
 test("NULL keys never match and NULL logic has three values", () => {
   assert.equal(rows("SELECT * FROM orders WHERE customer_id = NULL").length, 0);
-  assert.equal(rows("SELECT * FROM orders WHERE customer_id <> 1").length, 3);
-  assert.equal(rows("SELECT * FROM orders WHERE NOT (customer_id = 1)").length, 3);
-  assert.equal(rows("SELECT * FROM orders WHERE customer_id NOT IN (1, NULL)").length, 0);
-  assert.equal(rows("SELECT * FROM orders WHERE customer_id IS NULL OR qty > 2").length, 2);
+  const nn = rows("SELECT * FROM orders WHERE customer_id IS NOT NULL").length;
+  assert.equal(rows("SELECT * FROM orders WHERE customer_id <> 1001").length, nn - rows("SELECT * FROM orders WHERE customer_id = 1001").length);
+  assert.equal(rows("SELECT * FROM orders WHERE NOT (customer_id = 1001)").length, nn - rows("SELECT * FROM orders WHERE customer_id = 1001").length);
+  assert.equal(rows("SELECT * FROM orders WHERE customer_id NOT IN (1001, NULL)").length, 0);
+  assert.equal(rows("SELECT * FROM orders WHERE customer_id IS NULL OR customer_id > 1010").length, 1 + rows("SELECT * FROM orders WHERE customer_id > 1010").length);
 });
 test("grouping, having, aliases and empty groups", () => {
-  assert.deepEqual(rows("SELECT customer_id AS c, SUM(qty) AS n FROM orders GROUP BY c HAVING SUM(qty) > 2 ORDER BY n, c"), [[1, 3], [5, 3]]);
-  assert.deepEqual(rows("SELECT COUNT(*), SUM(qty) FROM orders WHERE qty > 99"), [[0, null]]);
-  assert.deepEqual(rows("SELECT COUNT(DISTINCT drink_id) FROM orders"), [[3]]);
+  const grouped = rows("SELECT order_id AS c, SUM(quantity) AS n FROM order_items GROUP BY c HAVING SUM(quantity) > 2 ORDER BY n, c");
+  assert.ok(grouped.length > 0 && grouped.every((r) => r[1] > 2));
+  assert.deepEqual(grouped.map((r) => r[1]), [...grouped.map((r) => r[1])].sort((a, b) => a - b));
+  assert.deepEqual(rows("SELECT COUNT(*), SUM(quantity) FROM order_items WHERE quantity > 99"), [[0, null]]);
+  assert.deepEqual(rows("SELECT COUNT(DISTINCT product_id) FROM order_items"), [[12]]);
 });
 test("result rows remember where they came from", () => {
-  const r = run("SELECT drink_id, COUNT(*) FROM orders GROUP BY drink_id ORDER BY 1", cafe);
-  assert.deepEqual(r.from, [[0, 3], [2, 4], [1, 5]]);
+  const r = run("SELECT status, COUNT(*) FROM orders GROUP BY status ORDER BY 1", cafe);
+  assert.equal(r.from.length, r.rows.length);
+  const covered = r.from.flat().sort((a, b) => a - b);
+  assert.deepEqual(covered, cafe.orders.map((_, i) => i));
 });
 test("errors are specific", () => {
-  fails("SELECT id FROM customers JOIN drinks ON customers.id = drinks.id", /more than one table/);
+  fails("SELECT order_id FROM orders JOIN order_items ON orders.order_id = order_items.order_id JOIN products ON products.product_id = order_items.product_id", /more than one table/);
   fails("SELECT * FROM nope", /no table called nope/);
   fails("SELECT c.age FROM customers c", /no column age/);
   fails("SELECT * FROM customers JOIN orders", /needs an ON/);
-  fails("SELECT name, COUNT(*) FROM customers GROUP BY city", /GROUP BY/);
+  fails("SELECT full_name, COUNT(*) FROM customers GROUP BY city", /GROUP BY/);
   fails("SELECT * FROM orders WHERE COUNT(*) > 1", /HAVING/);
   fails("DELETE FROM orders", /SELECT/);
-  fails("SELECT * FROM orders WHERE name = 'x", /closing quote/);
+  fails("SELECT * FROM orders WHERE status = 'x", /closing quote/);
   fails("SELECT * FROM orders LIMIT -1", /whole number/);
   fails("SELECT constructor(1) FROM orders", /Unknown function/);
   assert.throws(() => parse(""), SqlError);

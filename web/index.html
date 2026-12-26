@@ -1,111 +1,207 @@
 <!DOCTYPE html>
 <!-- Made by Farbod Yekta. -->
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SQL Join Studio: see what every join keeps and drops</title>
-<meta name="description" content="Run SQL joins on sample data and see which rows match, which are padded with NULL and which are dropped.">
-<meta name="theme-color" content="#211d3f">
+<title>SQL Join Studio: SQLite workspace for joins, diagnostics and query plans</title>
+<meta name="description" content="A professional in-browser SQLite workspace: multi-tab SQL editor, schema explorer, enterprise datasets, CSV/JSON import, join diagnostics and query plans.">
+<meta name="theme-color" content="#0f141b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
+<script>
+  try { var t = localStorage.getItem("sjs.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
-<header class="top">
-  <h1>SQL Join Studio</h1>
-  <label class="pick">Dataset <select id="dataset"></select></label>
-  <span id="pro-slot"></span>
+<header class="topbar">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="26" height="26">
+    <div class="brand-text">
+      <span class="brand-name">SQL Join Studio</span>
+      <span class="brand-sub">SQLite workspace</span>
+    </div>
+  </div>
+  <nav class="views" role="tablist" aria-label="Workspace views">
+    <button type="button" role="tab" data-view="editor" aria-selected="true">Editor</button>
+    <button type="button" role="tab" data-view="data" aria-selected="false">Data</button>
+    <button type="button" role="tab" data-view="diagnostics" aria-selected="false">Join diagnostics<span class="pro-tag" data-pro-tag hidden>Pro</span></button>
+  </nav>
+  <div class="top-actions">
+    <label class="dataset-pick"><span>Database</span><select id="dataset" aria-label="Dataset"></select></label>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"></button>
+    <button type="button" class="icon-btn mobile-only" id="sidebarBtn" aria-label="Show schema explorer" title="Schema explorer">Schema</button>
+    <span id="pro-slot"></span>
+  </div>
 </header>
 
-<main>
-  <div class="joins" id="joins" role="group" aria-label="Join type"></div>
-
-  <section class="stage" aria-labelledby="summary">
-    <p id="summary" class="summary" role="status"></p>
-    <div class="diagram" id="diagram">
-      <div class="side left" id="leftTable"></div>
-      <div class="gap" aria-hidden="true"></div>
-      <div class="side right" id="rightTable"></div>
-      <svg id="links" aria-hidden="true"></svg>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Schema explorer">
+    <div class="side-head">
+      <h2>Schema</h2>
+      <button type="button" class="small" id="newTableBtn" title="Create a table">New table</button>
     </div>
-    <div class="under">
-      <ul class="key">
-        <li><i class="k-match"></i>Matched</li>
-        <li><i class="k-null"></i>Kept, padded with NULL</li>
-        <li><i class="k-drop"></i>Dropped</li>
-      </ul>
-      <label class="pick" id="pairPick" hidden>Showing <select id="pair"></select></label>
-      <div class="stepper">
-        <button type="button" id="stepBtn">Step through rows</button>
-        <span id="stepNav" hidden>
-          <button type="button" id="prev">Back</button>
-          <button type="button" id="next" class="primary">Next row</button>
-          <button type="button" id="done">Show all</button>
-        </span>
+    <div class="side-search"><input id="schemaFilter" type="search" placeholder="Filter tables and columns" aria-label="Filter tables and columns"></div>
+    <div class="tree" id="schemaTree" role="tree"></div>
+
+    <div class="side-section">
+      <div class="side-head"><h2>Import</h2></div>
+      <div class="side-buttons">
+        <button type="button" class="small" id="importBtn">Import CSV / JSON<span class="pro-tag" data-pro-tag hidden>Pro</span></button>
+        <input type="file" id="importFile" accept=".csv,.json,.tsv,text/csv,application/json" multiple hidden>
       </div>
+      <p class="side-note">Files are parsed in this browser and loaded as tables.</p>
     </div>
-    <p id="stepText" class="step-text" role="status" hidden></p>
-  </section>
 
-  <div class="work">
-    <section class="panel" aria-labelledby="sqlHead">
-      <div class="head"><h2 id="sqlHead">Query</h2><span id="sqlState"></span></div>
-      <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query" rows="7"></textarea>
-      <p id="error" class="error" role="alert" hidden></p>
-      <div class="actions">
-        <button type="button" id="run" class="primary">Run query</button>
-        <button type="button" id="copy">Copy SQL</button>
+    <div class="side-section">
+      <div class="side-head"><h2>Saved snippets</h2><button type="button" class="small" id="saveSnippetBtn">Save current</button></div>
+      <ul class="list" id="snippetList"></ul>
+    </div>
+
+    <div class="side-section">
+      <div class="side-head"><h2>Workspaces</h2><button type="button" class="small" id="saveWsBtn">Save</button></div>
+      <ul class="list" id="wsList"></ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- EDITOR VIEW -->
+    <section class="view" id="view-editor" aria-label="SQL editor">
+      <div class="editor-pane">
+        <div class="tabstrip" id="tabstrip" role="tablist" aria-label="Query tabs"></div>
+        <div class="toolbar">
+          <button type="button" class="primary" id="runBtn" title="Run (Ctrl+Enter)">Run <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
+          <button type="button" id="runSelBtn" title="Run only the selected text">Run selection</button>
+          <button type="button" id="explainBtn" title="Show the SQLite query plan (Ctrl+Shift+E)">Explain plan</button>
+          <button type="button" id="formatBtn" title="Format SQL (Ctrl+Shift+F)">Format</button>
+          <span class="spacer"></span>
+          <label class="inline">Examples <select id="examples" aria-label="Example queries"><option value="">Choose an example</option></select></label>
+        </div>
+        <div class="editor" id="editorWrap">
+          <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+          <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL editor" wrap="off"></textarea>
+        </div>
+        <div class="error-bar" id="errorBar" role="alert" hidden></div>
       </div>
-      <div class="examples"><h3>Try on this dataset</h3><div id="examples"></div></div>
+
+      <div class="splitter" id="splitter" role="separator" aria-orientation="horizontal" aria-label="Resize results"></div>
+
+      <div class="results-pane">
+        <div class="result-tabs" role="tablist" aria-label="Result panels">
+          <button type="button" role="tab" data-panel="results" aria-selected="true">Results <span class="count" id="resultCount"></span></button>
+          <button type="button" role="tab" data-panel="messages" aria-selected="false">Messages <span class="count" id="msgCount"></span></button>
+          <button type="button" role="tab" data-panel="plan" aria-selected="false">Query plan</button>
+          <button type="button" role="tab" data-panel="history" aria-selected="false">History</button>
+          <span class="spacer"></span>
+          <div class="export" id="exportGroup">
+            <span class="export-label">Export<span class="pro-tag" data-pro-tag hidden>Pro</span></span>
+            <button type="button" class="small" data-export="csv">CSV</button>
+            <button type="button" class="small" data-export="json">JSON</button>
+            <button type="button" class="small" data-export="md">Markdown</button>
+            <button type="button" class="small" data-export="sql">SQL INSERT</button>
+          </div>
+        </div>
+        <div class="panel-body" id="panel-results"><div class="grid-wrap" id="resultGrid" tabindex="0" aria-label="Query results"></div></div>
+        <div class="panel-body" id="panel-messages" hidden><ol class="messages" id="messages"></ol></div>
+        <div class="panel-body" id="panel-plan" hidden><div id="planBody"></div></div>
+        <div class="panel-body" id="panel-history" hidden>
+          <div class="history-head"><span>Queries run in this browser</span><button type="button" class="small" id="clearHistory">Clear history</button></div>
+          <div class="grid-wrap" id="historyBody"></div>
+        </div>
+      </div>
     </section>
-    <section class="panel" aria-labelledby="resHead">
-      <div class="head"><h2 id="resHead">Result</h2><span id="count"></span></div>
-      <div class="scroll" id="result" tabindex="0" aria-label="Result table"></div>
-      <div class="actions">
-        <button type="button" id="csv">Export CSV</button>
-        <button type="button" id="json">Export JSON</button>
-        <span id="note" role="status"></span>
+
+    <!-- DATA VIEW -->
+    <section class="view" id="view-data" aria-label="Table browser" hidden>
+      <div class="data-head">
+        <div>
+          <h2 id="dataTitle">Tables</h2>
+          <p class="muted" id="dataSub"></p>
+        </div>
+        <div class="data-tools">
+          <label class="inline">Rows per page <select id="pageSize"><option>50</option><option selected>100</option><option>250</option><option>500</option></select></label>
+          <button type="button" id="prevPage">Previous</button>
+          <span id="pageInfo" class="muted"></span>
+          <button type="button" id="nextPage">Next</button>
+          <button type="button" id="queryTableBtn">Query this table</button>
+        </div>
       </div>
+      <div class="table-tabs" id="tableTabs" role="tablist" aria-label="Tables"></div>
+      <div class="grid-wrap grow" id="dataGrid" tabindex="0" aria-label="Table rows"></div>
+      <div class="structure" id="structure"></div>
     </section>
-  </div>
 
-  <section class="panel quiz" id="quiz" aria-labelledby="quizHead">
-    <div class="head"><h2 id="quizHead">How many rows come back?</h2><span id="score"></span></div>
-    <div id="quizBody"></div>
-  </section>
-
-  <section class="panel own" id="own" aria-labelledby="ownHead">
-    <h2 id="ownHead">Join your own JSON</h2>
-    <p>Paste two JSON arrays, for example two API responses. They stay in this browser.</p>
-    <form id="ownForm">
-      <div class="two">
-        <fieldset><legend>Left table</legend>
-          <label>Name <input id="lName" value="users" maxlength="40" required></label>
-          <label>Rows (JSON array) <textarea id="lRows" rows="6" spellcheck="false">[{"id": 1, "user": "Kai"}, {"id": 2, "user": "Lena"}, {"id": 3, "user": "Omar"}]</textarea></label>
-        </fieldset>
-        <fieldset><legend>Right table</legend>
-          <label>Name <input id="rName" value="posts" maxlength="40" required></label>
-          <label>Rows (JSON array) <textarea id="rRows" rows="6" spellcheck="false">[{"post": "Hello", "user_id": 1}, {"post": "Lost", "user_id": 7}, {"post": "Again", "user_id": 1}]</textarea></label>
-        </fieldset>
+    <!-- DIAGNOSTICS VIEW -->
+    <section class="view" id="view-diagnostics" aria-label="Join diagnostics" hidden>
+      <div class="diag-head">
+        <div>
+          <h2>Join diagnostics and row lineage</h2>
+          <p class="muted">See exactly which rows match, which rows are left unmatched on each side, and where duplicate keys multiply rows.</p>
+        </div>
       </div>
-      <div class="actions">
-        <button type="submit" class="primary">Join these tables</button>
-        <span id="keyPick" hidden>
-          <label class="pick">Match <select id="lKey"></select></label>
-          <label class="pick">to <select id="rKey"></select></label>
-        </span>
-      </div>
-      <p id="ownError" class="error" role="alert" hidden></p>
-    </form>
-  </section>
-</main>
+      <form class="diag-form" id="diagForm">
+        <label>Left table <select id="diagLeft"></select></label>
+        <label>Left key <select id="diagLeftKey"></select></label>
+        <label>Join type
+          <select id="diagType">
+            <option value="inner">INNER JOIN</option>
+            <option value="left" selected>LEFT JOIN</option>
+            <option value="right">RIGHT JOIN</option>
+            <option value="full">FULL OUTER JOIN</option>
+            <option value="cross">CROSS JOIN</option>
+          </select>
+        </label>
+        <label>Right table <select id="diagRight"></select></label>
+        <label>Right key <select id="diagRightKey"></select></label>
+        <button type="submit" class="primary">Analyze join</button>
+      </form>
+      <div id="diagBody"></div>
+    </section>
+  </main>
+</div>
 
-<footer>
-  <p>Sample data is made up. Queries run in your browser and nothing is uploaded.</p>
-  <p>Copyright (c) 2026 ClayFolks. MIT License.</p>
+<footer class="statusbar" role="contentinfo">
+  <span id="stEngine">SQLite: loading</span>
+  <span id="stDb"></span>
+  <span id="stResult"></span>
+  <span id="stCursor"></span>
+  <span class="spacer"></span>
+  <span class="keys" title="Keyboard shortcuts"><kbd>Ctrl</kbd><kbd>Enter</kbd> Run · <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F</kbd> Format · <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>T</kbd> New tab · <kbd>Ctrl</kbd><kbd>S</kbd> Save snippet</span>
+  <span>Copyright (c) 2026 ClayFolks.</span>
 </footer>
+
+<dialog id="tableDialog" class="modal">
+  <form method="dialog" id="tableForm">
+    <h2>New table</h2>
+    <label>Table name <input id="ntName" required pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="my_table"></label>
+    <div class="cols-head"><span>Column</span><span>Type</span><span></span></div>
+    <div id="ntCols" class="cols"></div>
+    <button type="button" class="small" id="ntAddCol">Add column</button>
+    <p class="muted">After creating the table, add rows in the Data view or insert them with SQL.</p>
+    <div class="modal-actions">
+      <button type="button" id="ntCancel">Cancel</button>
+      <button type="submit" class="primary" value="create">Create table</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="importDialog" class="modal">
+  <form method="dialog" id="importForm">
+    <h2>Import data</h2>
+    <p class="muted" id="importInfo"></p>
+    <label>Table name <input id="impName" required pattern="[A-Za-z_][A-Za-z0-9_]*"></label>
+    <label class="check"><input type="checkbox" id="impReplace" checked> Replace the table if it already exists</label>
+    <div class="grid-wrap preview" id="impPreview"></div>
+    <div class="modal-actions">
+      <button type="button" id="impCancel">Cancel</button>
+      <button type="submit" class="primary" value="import">Import as table</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="vendor/sql-wasm.js"></script>
 <script src="license-core.js"></script>
 <script src="pro-gate.js"></script>
 <script type="module" src="app.js"></script>

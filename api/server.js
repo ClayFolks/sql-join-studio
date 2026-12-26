@@ -9,7 +9,7 @@ import { run, JOINS, joinSql, joinCounts, SqlError } from "../web/core.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const web = path.join(root, "web");
 const json = async (name) => JSON.parse(await readFile(path.join(root, "data", name), "utf8"));
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png", ".wasm": "application/wasm" };
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
 const { datasets } = await json("datasets.json");

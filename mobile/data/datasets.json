@@ -1,157 +1,4527 @@
 {
-  "note": "Small made-up sample tables. Some keys are missing or orphaned on purpose so every join type gives a different result.",
+  "note": "Synthetic enterprise sample data. Orphan keys, NULL keys and duplicate keys are included on purpose so join diagnostics show unmatched rows and fan-out.",
   "datasets": [
     {
-      "id": "cafe",
-      "name": "Café orders",
+      "id": "ecommerce",
+      "name": "E-Commerce Orders & Fulfillment",
+      "description": "Customers, orders, line items, products and shipments for an online retailer.",
       "left": "customers",
       "right": "orders",
-      "leftKey": "id",
+      "leftKey": "customer_id",
       "rightKey": "customer_id",
       "tables": {
         "customers": [
-          { "id": 1, "name": "Ana", "city": "Lisbon" },
-          { "id": 2, "name": "Ben", "city": "Oslo" },
-          { "id": 3, "name": "Chloe", "city": "Paris" },
-          { "id": 4, "name": "Dev", "city": "Pune" },
-          { "id": 5, "name": "Emi", "city": "Kyoto" }
+          {
+            "customer_id": 1001,
+            "full_name": "Ava Carter",
+            "email": "ava.carter@example.com",
+            "city": "Austin",
+            "region": "TX",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2023-01-01"
+          },
+          {
+            "customer_id": 1002,
+            "full_name": "Liam Nguyen",
+            "email": "liam.nguyen@example.com",
+            "city": "Denver",
+            "region": "CO",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2024-02-08"
+          },
+          {
+            "customer_id": 1003,
+            "full_name": "Noah Patel",
+            "email": "noah.patel@example.com",
+            "city": "Toronto",
+            "region": "ON",
+            "country": "CA",
+            "segment": "SMB",
+            "signup_date": "2025-03-15"
+          },
+          {
+            "customer_id": 1004,
+            "full_name": "Emma Garcia",
+            "email": "emma.garcia@example.com",
+            "city": "Seattle",
+            "region": "WA",
+            "country": "US",
+            "segment": "Enterprise",
+            "signup_date": "2023-04-22"
+          },
+          {
+            "customer_id": 1005,
+            "full_name": "Olivia Kim",
+            "email": "olivia.kim@example.com",
+            "city": "Vancouver",
+            "region": "BC",
+            "country": "CA",
+            "segment": "Consumer",
+            "signup_date": "2024-05-02"
+          },
+          {
+            "customer_id": 1006,
+            "full_name": "Mason Muller",
+            "email": "mason.muller@example.com",
+            "city": "Chicago",
+            "region": "IL",
+            "country": "US",
+            "segment": "SMB",
+            "signup_date": "2025-06-09"
+          },
+          {
+            "customer_id": 1007,
+            "full_name": "Sofia Rossi",
+            "email": "sofia.rossi@example.com",
+            "city": "Boston",
+            "region": "MA",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2023-07-16"
+          },
+          {
+            "customer_id": 1008,
+            "full_name": "Ethan Silva",
+            "email": "ethan.silva@example.com",
+            "city": "Montreal",
+            "region": "QC",
+            "country": "CA",
+            "segment": "Consumer",
+            "signup_date": "2024-08-23"
+          },
+          {
+            "customer_id": 1009,
+            "full_name": "Mia Novak",
+            "email": "mia.novak@example.com",
+            "city": "Portland",
+            "region": "OR",
+            "country": "US",
+            "segment": "SMB",
+            "signup_date": "2025-09-03"
+          },
+          {
+            "customer_id": 1010,
+            "full_name": "Lucas Haddad",
+            "email": "lucas.haddad@example.com",
+            "city": "Atlanta",
+            "region": "GA",
+            "country": "US",
+            "segment": "Enterprise",
+            "signup_date": "2023-10-10"
+          },
+          {
+            "customer_id": 1011,
+            "full_name": "Isla Okafor",
+            "email": "isla.okafor@example.com",
+            "city": "Austin",
+            "region": "TX",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2024-11-17"
+          },
+          {
+            "customer_id": 1012,
+            "full_name": "Aria Tanaka",
+            "email": "aria.tanaka@example.com",
+            "city": "Denver",
+            "region": "CO",
+            "country": "US",
+            "segment": "SMB",
+            "signup_date": "2025-12-24"
+          },
+          {
+            "customer_id": 1013,
+            "full_name": "Leo Berg",
+            "email": "leo.berg@example.com",
+            "city": "Toronto",
+            "region": "ON",
+            "country": "CA",
+            "segment": "Consumer",
+            "signup_date": "2023-01-04"
+          },
+          {
+            "customer_id": 1014,
+            "full_name": "Nora Costa",
+            "email": "nora.costa@example.com",
+            "city": "Seattle",
+            "region": "WA",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2024-02-11"
+          },
+          {
+            "customer_id": 1015,
+            "full_name": "Owen Dubois",
+            "email": "owen.dubois@example.com",
+            "city": "Vancouver",
+            "region": "BC",
+            "country": "CA",
+            "segment": "SMB",
+            "signup_date": "2025-03-18"
+          },
+          {
+            "customer_id": 1016,
+            "full_name": "Zoe Ivanov",
+            "email": "zoe.ivanov@example.com",
+            "city": "Chicago",
+            "region": "IL",
+            "country": "US",
+            "segment": "Enterprise",
+            "signup_date": "2023-04-25"
+          },
+          {
+            "customer_id": 1017,
+            "full_name": "Eli Khan",
+            "email": "eli.khan@example.com",
+            "city": "Boston",
+            "region": "MA",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2024-05-05"
+          },
+          {
+            "customer_id": 1018,
+            "full_name": "Ruby Lopez",
+            "email": "ruby.lopez@example.com",
+            "city": "Montreal",
+            "region": "QC",
+            "country": "CA",
+            "segment": "SMB",
+            "signup_date": "2025-06-12"
+          },
+          {
+            "customer_id": 1019,
+            "full_name": "Jack Meyer",
+            "email": "jack.meyer@example.com",
+            "city": "Portland",
+            "region": "OR",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2023-07-19"
+          },
+          {
+            "customer_id": 1020,
+            "full_name": "Luna Olsen",
+            "email": "luna.olsen@example.com",
+            "city": "Atlanta",
+            "region": "GA",
+            "country": "US",
+            "segment": "Consumer",
+            "signup_date": "2024-08-26"
+          },
+          {
+            "customer_id": 1021,
+            "full_name": "Finn Park",
+            "email": "finn.park@example.com",
+            "city": "Austin",
+            "region": "TX",
+            "country": "US",
+            "segment": "SMB",
+            "signup_date": "2025-09-06"
+          },
+          {
+            "customer_id": 1022,
+            "full_name": "Iris Quinn",
+            "email": "iris.quinn@example.com",
+            "city": "Denver",
+            "region": "CO",
+            "country": "US",
+            "segment": "Enterprise",
+            "signup_date": "2023-10-13"
+          },
+          {
+            "customer_id": 1023,
+            "full_name": "Cole Reed",
+            "email": "cole.reed@example.com",
+            "city": "Toronto",
+            "region": "ON",
+            "country": "CA",
+            "segment": "Consumer",
+            "signup_date": "2024-11-20"
+          },
+          {
+            "customer_id": 1024,
+            "full_name": "Hazel Sato",
+            "email": "hazel.sato@example.com",
+            "city": "Seattle",
+            "region": "WA",
+            "country": "US",
+            "segment": "SMB",
+            "signup_date": "2025-12-27"
+          }
         ],
         "orders": [
-          { "order_id": 101, "customer_id": 1, "drink_id": 1, "qty": 2 },
-          { "order_id": 102, "customer_id": 1, "drink_id": 3, "qty": 1 },
-          { "order_id": 103, "customer_id": 3, "drink_id": 2, "qty": 1 },
-          { "order_id": 104, "customer_id": 5, "drink_id": 1, "qty": 3 },
-          { "order_id": 105, "customer_id": null, "drink_id": 2, "qty": 1 },
-          { "order_id": 106, "customer_id": 9, "drink_id": 3, "qty": 2 }
+          {
+            "order_id": 20001,
+            "customer_id": 1001,
+            "order_date": "2026-01-01",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20002,
+            "customer_id": 1006,
+            "order_date": "2026-02-04",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20003,
+            "customer_id": 1011,
+            "order_date": "2026-03-07",
+            "status": "shipped",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20004,
+            "customer_id": 1016,
+            "order_date": "2026-04-10",
+            "status": "delivered",
+            "channel": "marketplace"
+          },
+          {
+            "order_id": 20005,
+            "customer_id": 1001,
+            "order_date": "2026-05-13",
+            "status": "processing",
+            "channel": "web"
+          },
+          {
+            "order_id": 20006,
+            "customer_id": 1090,
+            "order_date": "2026-06-16",
+            "status": "delivered",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20007,
+            "customer_id": 1011,
+            "order_date": "2026-07-19",
+            "status": "cancelled",
+            "channel": "web"
+          },
+          {
+            "order_id": 20008,
+            "customer_id": 1016,
+            "order_date": "2026-08-22",
+            "status": "shipped",
+            "channel": "web"
+          },
+          {
+            "order_id": 20009,
+            "customer_id": 1001,
+            "order_date": "2026-09-25",
+            "status": "delivered",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20010,
+            "customer_id": 1006,
+            "order_date": "2026-01-01",
+            "status": "returned",
+            "channel": "marketplace"
+          },
+          {
+            "order_id": 20011,
+            "customer_id": 1011,
+            "order_date": "2026-02-04",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20012,
+            "customer_id": 1016,
+            "order_date": "2026-03-07",
+            "status": "delivered",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20013,
+            "customer_id": 1001,
+            "order_date": "2026-04-10",
+            "status": "shipped",
+            "channel": "web"
+          },
+          {
+            "order_id": 20014,
+            "customer_id": 1006,
+            "order_date": "2026-05-13",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20015,
+            "customer_id": 1011,
+            "order_date": "2026-06-16",
+            "status": "processing",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20016,
+            "customer_id": 1016,
+            "order_date": "2026-07-19",
+            "status": "delivered",
+            "channel": "marketplace"
+          },
+          {
+            "order_id": 20017,
+            "customer_id": 1001,
+            "order_date": "2026-08-22",
+            "status": "cancelled",
+            "channel": "web"
+          },
+          {
+            "order_id": 20018,
+            "customer_id": 1091,
+            "order_date": "2026-09-25",
+            "status": "shipped",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20019,
+            "customer_id": 1011,
+            "order_date": "2026-01-01",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20020,
+            "customer_id": 1016,
+            "order_date": "2026-02-04",
+            "status": "returned",
+            "channel": "web"
+          },
+          {
+            "order_id": 20021,
+            "customer_id": 1001,
+            "order_date": "2026-03-07",
+            "status": "delivered",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20022,
+            "customer_id": 1006,
+            "order_date": "2026-04-10",
+            "status": "delivered",
+            "channel": "marketplace"
+          },
+          {
+            "order_id": 20023,
+            "customer_id": 1011,
+            "order_date": "2026-05-13",
+            "status": "shipped",
+            "channel": "web"
+          },
+          {
+            "order_id": 20024,
+            "customer_id": null,
+            "order_date": "2026-06-16",
+            "status": "delivered",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20025,
+            "customer_id": 1001,
+            "order_date": "2026-07-19",
+            "status": "processing",
+            "channel": "web"
+          },
+          {
+            "order_id": 20026,
+            "customer_id": 1006,
+            "order_date": "2026-08-22",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20027,
+            "customer_id": 1011,
+            "order_date": "2026-09-25",
+            "status": "cancelled",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20028,
+            "customer_id": 1016,
+            "order_date": "2026-01-01",
+            "status": "shipped",
+            "channel": "marketplace"
+          },
+          {
+            "order_id": 20029,
+            "customer_id": 1001,
+            "order_date": "2026-02-04",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20030,
+            "customer_id": 1006,
+            "order_date": "2026-03-07",
+            "status": "returned",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20031,
+            "customer_id": 1011,
+            "order_date": "2026-04-10",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20032,
+            "customer_id": 1016,
+            "order_date": "2026-05-13",
+            "status": "delivered",
+            "channel": "web"
+          },
+          {
+            "order_id": 20033,
+            "customer_id": 1001,
+            "order_date": "2026-06-16",
+            "status": "shipped",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20034,
+            "customer_id": 1006,
+            "order_date": "2026-07-19",
+            "status": "delivered",
+            "channel": "marketplace"
+          },
+          {
+            "order_id": 20035,
+            "customer_id": 1011,
+            "order_date": "2026-08-22",
+            "status": "processing",
+            "channel": "web"
+          },
+          {
+            "order_id": 20036,
+            "customer_id": 1016,
+            "order_date": "2026-09-25",
+            "status": "delivered",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20037,
+            "customer_id": 1001,
+            "order_date": "2026-01-01",
+            "status": "cancelled",
+            "channel": "web"
+          },
+          {
+            "order_id": 20038,
+            "customer_id": 1006,
+            "order_date": "2026-02-04",
+            "status": "shipped",
+            "channel": "web"
+          },
+          {
+            "order_id": 20039,
+            "customer_id": 1011,
+            "order_date": "2026-03-07",
+            "status": "delivered",
+            "channel": "mobile"
+          },
+          {
+            "order_id": 20040,
+            "customer_id": 1016,
+            "order_date": "2026-04-10",
+            "status": "returned",
+            "channel": "marketplace"
+          }
         ],
-        "drinks": [
-          { "id": 1, "drink": "Flat white", "price": 4.5 },
-          { "id": 2, "drink": "Matcha latte", "price": 5.25 },
-          { "id": 3, "drink": "Cold brew", "price": 4.75 },
-          { "id": 4, "drink": "Chai", "price": 4.25 }
+        "order_items": [
+          {
+            "item_id": 5001,
+            "order_id": 20001,
+            "product_id": "SKU-1001",
+            "quantity": 1,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5002,
+            "order_id": 20002,
+            "product_id": "SKU-1004",
+            "quantity": 2,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5003,
+            "order_id": 20002,
+            "product_id": "SKU-1009",
+            "quantity": 3,
+            "unit_price": 449.0
+          },
+          {
+            "item_id": 5004,
+            "order_id": 20003,
+            "product_id": "SKU-1007",
+            "quantity": 3,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5005,
+            "order_id": 20003,
+            "product_id": "SKU-1012",
+            "quantity": 1,
+            "unit_price": 129.0
+          },
+          {
+            "item_id": 5006,
+            "order_id": 20003,
+            "product_id": "SKU-1005",
+            "quantity": 2,
+            "unit_price": 39.95
+          },
+          {
+            "item_id": 5007,
+            "order_id": 20004,
+            "product_id": "SKU-1010",
+            "quantity": 1,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5008,
+            "order_id": 20005,
+            "product_id": "SKU-1001",
+            "quantity": 2,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5009,
+            "order_id": 20005,
+            "product_id": "SKU-1006",
+            "quantity": 3,
+            "unit_price": 199.0
+          },
+          {
+            "item_id": 5010,
+            "order_id": 20006,
+            "product_id": "SKU-1004",
+            "quantity": 3,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5011,
+            "order_id": 20006,
+            "product_id": "SKU-1009",
+            "quantity": 1,
+            "unit_price": 449.0
+          },
+          {
+            "item_id": 5012,
+            "order_id": 20006,
+            "product_id": "SKU-1002",
+            "quantity": 2,
+            "unit_price": 89.0
+          },
+          {
+            "item_id": 5013,
+            "order_id": 20007,
+            "product_id": "SKU-1007",
+            "quantity": 1,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5014,
+            "order_id": 20008,
+            "product_id": "SKU-1010",
+            "quantity": 2,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5015,
+            "order_id": 20008,
+            "product_id": "SKU-1003",
+            "quantity": 3,
+            "unit_price": 329.0
+          },
+          {
+            "item_id": 5016,
+            "order_id": 20009,
+            "product_id": "SKU-1001",
+            "quantity": 3,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5017,
+            "order_id": 20009,
+            "product_id": "SKU-1006",
+            "quantity": 1,
+            "unit_price": 199.0
+          },
+          {
+            "item_id": 5018,
+            "order_id": 20009,
+            "product_id": "SKU-1011",
+            "quantity": 2,
+            "unit_price": 19.99
+          },
+          {
+            "item_id": 5019,
+            "order_id": 20010,
+            "product_id": "SKU-1004",
+            "quantity": 1,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5020,
+            "order_id": 20011,
+            "product_id": "SKU-1007",
+            "quantity": 2,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5021,
+            "order_id": 20011,
+            "product_id": "SKU-1012",
+            "quantity": 3,
+            "unit_price": 129.0
+          },
+          {
+            "item_id": 5022,
+            "order_id": 20012,
+            "product_id": "SKU-1010",
+            "quantity": 3,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5023,
+            "order_id": 20012,
+            "product_id": "SKU-1003",
+            "quantity": 1,
+            "unit_price": 329.0
+          },
+          {
+            "item_id": 5024,
+            "order_id": 20012,
+            "product_id": "SKU-1008",
+            "quantity": 2,
+            "unit_price": 109.0
+          },
+          {
+            "item_id": 5025,
+            "order_id": 20013,
+            "product_id": "SKU-1001",
+            "quantity": 1,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5026,
+            "order_id": 20014,
+            "product_id": "SKU-1004",
+            "quantity": 2,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5027,
+            "order_id": 20014,
+            "product_id": "SKU-1009",
+            "quantity": 3,
+            "unit_price": 449.0
+          },
+          {
+            "item_id": 5028,
+            "order_id": 20015,
+            "product_id": "SKU-1007",
+            "quantity": 3,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5029,
+            "order_id": 20015,
+            "product_id": "SKU-1012",
+            "quantity": 1,
+            "unit_price": 129.0
+          },
+          {
+            "item_id": 5030,
+            "order_id": 20015,
+            "product_id": "SKU-1005",
+            "quantity": 2,
+            "unit_price": 39.95
+          },
+          {
+            "item_id": 5031,
+            "order_id": 20016,
+            "product_id": "SKU-1010",
+            "quantity": 1,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5032,
+            "order_id": 20017,
+            "product_id": "SKU-1001",
+            "quantity": 2,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5033,
+            "order_id": 20017,
+            "product_id": "SKU-1006",
+            "quantity": 3,
+            "unit_price": 199.0
+          },
+          {
+            "item_id": 5034,
+            "order_id": 20018,
+            "product_id": "SKU-1004",
+            "quantity": 3,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5035,
+            "order_id": 20018,
+            "product_id": "SKU-1009",
+            "quantity": 1,
+            "unit_price": 449.0
+          },
+          {
+            "item_id": 5036,
+            "order_id": 20018,
+            "product_id": "SKU-1002",
+            "quantity": 2,
+            "unit_price": 89.0
+          },
+          {
+            "item_id": 5037,
+            "order_id": 20019,
+            "product_id": "SKU-1007",
+            "quantity": 1,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5038,
+            "order_id": 20020,
+            "product_id": "SKU-1010",
+            "quantity": 2,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5039,
+            "order_id": 20020,
+            "product_id": "SKU-1003",
+            "quantity": 3,
+            "unit_price": 329.0
+          },
+          {
+            "item_id": 5040,
+            "order_id": 20021,
+            "product_id": "SKU-1001",
+            "quantity": 3,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5041,
+            "order_id": 20021,
+            "product_id": "SKU-1006",
+            "quantity": 1,
+            "unit_price": 199.0
+          },
+          {
+            "item_id": 5042,
+            "order_id": 20021,
+            "product_id": "SKU-1011",
+            "quantity": 2,
+            "unit_price": 19.99
+          },
+          {
+            "item_id": 5043,
+            "order_id": 20022,
+            "product_id": "SKU-1004",
+            "quantity": 1,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5044,
+            "order_id": 20023,
+            "product_id": "SKU-1007",
+            "quantity": 2,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5045,
+            "order_id": 20023,
+            "product_id": "SKU-1012",
+            "quantity": 3,
+            "unit_price": 129.0
+          },
+          {
+            "item_id": 5046,
+            "order_id": 20024,
+            "product_id": "SKU-1010",
+            "quantity": 3,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5047,
+            "order_id": 20024,
+            "product_id": "SKU-1003",
+            "quantity": 1,
+            "unit_price": 329.0
+          },
+          {
+            "item_id": 5048,
+            "order_id": 20024,
+            "product_id": "SKU-1008",
+            "quantity": 2,
+            "unit_price": 109.0
+          },
+          {
+            "item_id": 5049,
+            "order_id": 20025,
+            "product_id": "SKU-1001",
+            "quantity": 1,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5050,
+            "order_id": 20026,
+            "product_id": "SKU-1004",
+            "quantity": 2,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5051,
+            "order_id": 20026,
+            "product_id": "SKU-1009",
+            "quantity": 3,
+            "unit_price": 449.0
+          },
+          {
+            "item_id": 5052,
+            "order_id": 20027,
+            "product_id": "SKU-1007",
+            "quantity": 3,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5053,
+            "order_id": 20027,
+            "product_id": "SKU-1012",
+            "quantity": 1,
+            "unit_price": 129.0
+          },
+          {
+            "item_id": 5054,
+            "order_id": 20027,
+            "product_id": "SKU-1005",
+            "quantity": 2,
+            "unit_price": 39.95
+          },
+          {
+            "item_id": 5055,
+            "order_id": 20028,
+            "product_id": "SKU-1010",
+            "quantity": 1,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5056,
+            "order_id": 20029,
+            "product_id": "SKU-1001",
+            "quantity": 2,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5057,
+            "order_id": 20029,
+            "product_id": "SKU-1006",
+            "quantity": 3,
+            "unit_price": 199.0
+          },
+          {
+            "item_id": 5058,
+            "order_id": 20030,
+            "product_id": "SKU-1004",
+            "quantity": 3,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5059,
+            "order_id": 20030,
+            "product_id": "SKU-1009",
+            "quantity": 1,
+            "unit_price": 449.0
+          },
+          {
+            "item_id": 5060,
+            "order_id": 20030,
+            "product_id": "SKU-1002",
+            "quantity": 2,
+            "unit_price": 89.0
+          },
+          {
+            "item_id": 5061,
+            "order_id": 20031,
+            "product_id": "SKU-1007",
+            "quantity": 1,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5062,
+            "order_id": 20032,
+            "product_id": "SKU-1010",
+            "quantity": 2,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5063,
+            "order_id": 20032,
+            "product_id": "SKU-1003",
+            "quantity": 3,
+            "unit_price": 329.0
+          },
+          {
+            "item_id": 5064,
+            "order_id": 20033,
+            "product_id": "SKU-1001",
+            "quantity": 3,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5065,
+            "order_id": 20033,
+            "product_id": "SKU-1006",
+            "quantity": 1,
+            "unit_price": 199.0
+          },
+          {
+            "item_id": 5066,
+            "order_id": 20033,
+            "product_id": "SKU-1011",
+            "quantity": 2,
+            "unit_price": 19.99
+          },
+          {
+            "item_id": 5067,
+            "order_id": 20034,
+            "product_id": "SKU-1004",
+            "quantity": 1,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5068,
+            "order_id": 20035,
+            "product_id": "SKU-1007",
+            "quantity": 2,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5069,
+            "order_id": 20035,
+            "product_id": "SKU-1012",
+            "quantity": 3,
+            "unit_price": 129.0
+          },
+          {
+            "item_id": 5070,
+            "order_id": 20036,
+            "product_id": "SKU-1010",
+            "quantity": 3,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5071,
+            "order_id": 20036,
+            "product_id": "SKU-1003",
+            "quantity": 1,
+            "unit_price": 329.0
+          },
+          {
+            "item_id": 5072,
+            "order_id": 20036,
+            "product_id": "SKU-1008",
+            "quantity": 2,
+            "unit_price": 109.0
+          },
+          {
+            "item_id": 5073,
+            "order_id": 20037,
+            "product_id": "SKU-1001",
+            "quantity": 1,
+            "unit_price": 29.99
+          },
+          {
+            "item_id": 5074,
+            "order_id": 20038,
+            "product_id": "SKU-1004",
+            "quantity": 2,
+            "unit_price": 149.5
+          },
+          {
+            "item_id": 5075,
+            "order_id": 20038,
+            "product_id": "SKU-1009",
+            "quantity": 3,
+            "unit_price": 449.0
+          },
+          {
+            "item_id": 5076,
+            "order_id": 20039,
+            "product_id": "SKU-1007",
+            "quantity": 3,
+            "unit_price": 59.99
+          },
+          {
+            "item_id": 5077,
+            "order_id": 20039,
+            "product_id": "SKU-1012",
+            "quantity": 1,
+            "unit_price": 129.0
+          },
+          {
+            "item_id": 5078,
+            "order_id": 20039,
+            "product_id": "SKU-1005",
+            "quantity": 2,
+            "unit_price": 39.95
+          },
+          {
+            "item_id": 5079,
+            "order_id": 20040,
+            "product_id": "SKU-1010",
+            "quantity": 1,
+            "unit_price": 34.0
+          },
+          {
+            "item_id": 5080,
+            "order_id": 20999,
+            "product_id": "SKU-1011",
+            "quantity": 2,
+            "unit_price": 19.99
+          }
+        ],
+        "products": [
+          {
+            "product_id": "SKU-1001",
+            "product_name": "Wireless Mouse",
+            "category": "Peripherals",
+            "unit_price": 29.99,
+            "stock_qty": 140
+          },
+          {
+            "product_id": "SKU-1002",
+            "product_name": "Mechanical Keyboard",
+            "category": "Peripherals",
+            "unit_price": 89.0,
+            "stock_qty": 62
+          },
+          {
+            "product_id": "SKU-1003",
+            "product_name": "27in 4K Monitor",
+            "category": "Displays",
+            "unit_price": 329.0,
+            "stock_qty": 25
+          },
+          {
+            "product_id": "SKU-1004",
+            "product_name": "USB-C Dock",
+            "category": "Accessories",
+            "unit_price": 149.5,
+            "stock_qty": 48
+          },
+          {
+            "product_id": "SKU-1005",
+            "product_name": "Laptop Stand",
+            "category": "Accessories",
+            "unit_price": 39.95,
+            "stock_qty": 110
+          },
+          {
+            "product_id": "SKU-1006",
+            "product_name": "Noise-Cancel Headset",
+            "category": "Audio",
+            "unit_price": 199.0,
+            "stock_qty": 37
+          },
+          {
+            "product_id": "SKU-1007",
+            "product_name": "Webcam 1080p",
+            "category": "Peripherals",
+            "unit_price": 59.99,
+            "stock_qty": 80
+          },
+          {
+            "product_id": "SKU-1008",
+            "product_name": "Portable SSD 1TB",
+            "category": "Storage",
+            "unit_price": 109.0,
+            "stock_qty": 54
+          },
+          {
+            "product_id": "SKU-1009",
+            "product_name": "Ergonomic Chair",
+            "category": "Furniture",
+            "unit_price": 449.0,
+            "stock_qty": 12
+          },
+          {
+            "product_id": "SKU-1010",
+            "product_name": "Desk Lamp",
+            "category": "Furniture",
+            "unit_price": 34.0,
+            "stock_qty": 0
+          },
+          {
+            "product_id": "SKU-1011",
+            "product_name": "Cable Kit",
+            "category": "Accessories",
+            "unit_price": 19.99,
+            "stock_qty": 230
+          },
+          {
+            "product_id": "SKU-1012",
+            "product_name": "Studio Microphone",
+            "category": "Audio",
+            "unit_price": 129.0,
+            "stock_qty": 18
+          }
+        ],
+        "shipments": [
+          {
+            "shipment_id": 7001,
+            "order_id": 20001,
+            "carrier": "UPS",
+            "shipped_date": "2026-01-01",
+            "delivered_date": "2026-01-01",
+            "shipping_cost": 6.5
+          },
+          {
+            "shipment_id": 7002,
+            "order_id": 20002,
+            "carrier": "FedEx",
+            "shipped_date": "2026-02-04",
+            "delivered_date": "2026-02-04",
+            "shipping_cost": 8.75
+          },
+          {
+            "shipment_id": 7003,
+            "order_id": 20003,
+            "carrier": "USPS",
+            "shipped_date": "2026-03-07",
+            "delivered_date": null,
+            "shipping_cost": 11.0
+          },
+          {
+            "shipment_id": 7004,
+            "order_id": 20004,
+            "carrier": "DHL",
+            "shipped_date": "2026-04-10",
+            "delivered_date": "2026-04-10",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7005,
+            "order_id": 20006,
+            "carrier": "FedEx",
+            "shipped_date": "2026-06-16",
+            "delivered_date": "2026-06-16",
+            "shipping_cost": 6.5
+          },
+          {
+            "shipment_id": 7006,
+            "order_id": 20008,
+            "carrier": "DHL",
+            "shipped_date": "2026-08-22",
+            "delivered_date": null,
+            "shipping_cost": 11.0
+          },
+          {
+            "shipment_id": 7007,
+            "order_id": 20009,
+            "carrier": "UPS",
+            "shipped_date": "2026-09-25",
+            "delivered_date": "2026-09-25",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7008,
+            "order_id": 20010,
+            "carrier": "FedEx",
+            "shipped_date": "2026-01-01",
+            "delivered_date": "2026-01-01",
+            "shipping_cost": 15.5
+          },
+          {
+            "shipment_id": 7009,
+            "order_id": 20011,
+            "carrier": "USPS",
+            "shipped_date": "2026-02-04",
+            "delivered_date": "2026-02-04",
+            "shipping_cost": 6.5
+          },
+          {
+            "shipment_id": 7010,
+            "order_id": 20012,
+            "carrier": "DHL",
+            "shipped_date": "2026-03-07",
+            "delivered_date": "2026-03-07",
+            "shipping_cost": 8.75
+          },
+          {
+            "shipment_id": 7011,
+            "order_id": 20013,
+            "carrier": "UPS",
+            "shipped_date": "2026-04-10",
+            "delivered_date": null,
+            "shipping_cost": 11.0
+          },
+          {
+            "shipment_id": 7012,
+            "order_id": 20014,
+            "carrier": "FedEx",
+            "shipped_date": "2026-05-13",
+            "delivered_date": "2026-05-13",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7013,
+            "order_id": 20018,
+            "carrier": "FedEx",
+            "shipped_date": "2026-09-25",
+            "delivered_date": null,
+            "shipping_cost": 11.0
+          },
+          {
+            "shipment_id": 7014,
+            "order_id": 20019,
+            "carrier": "USPS",
+            "shipped_date": "2026-01-01",
+            "delivered_date": "2026-01-01",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7015,
+            "order_id": 20020,
+            "carrier": "DHL",
+            "shipped_date": "2026-02-04",
+            "delivered_date": "2026-02-04",
+            "shipping_cost": 15.5
+          },
+          {
+            "shipment_id": 7016,
+            "order_id": 20021,
+            "carrier": "UPS",
+            "shipped_date": "2026-03-07",
+            "delivered_date": "2026-03-07",
+            "shipping_cost": 6.5
+          },
+          {
+            "shipment_id": 7017,
+            "order_id": 20022,
+            "carrier": "FedEx",
+            "shipped_date": "2026-04-10",
+            "delivered_date": "2026-04-10",
+            "shipping_cost": 8.75
+          },
+          {
+            "shipment_id": 7018,
+            "order_id": 20023,
+            "carrier": "USPS",
+            "shipped_date": "2026-05-13",
+            "delivered_date": null,
+            "shipping_cost": 11.0
+          },
+          {
+            "shipment_id": 7019,
+            "order_id": 20024,
+            "carrier": "DHL",
+            "shipped_date": "2026-06-16",
+            "delivered_date": "2026-06-16",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7020,
+            "order_id": 20026,
+            "carrier": "FedEx",
+            "shipped_date": "2026-08-22",
+            "delivered_date": "2026-08-22",
+            "shipping_cost": 6.5
+          },
+          {
+            "shipment_id": 7021,
+            "order_id": 20028,
+            "carrier": "DHL",
+            "shipped_date": "2026-01-01",
+            "delivered_date": null,
+            "shipping_cost": 11.0
+          },
+          {
+            "shipment_id": 7022,
+            "order_id": 20029,
+            "carrier": "UPS",
+            "shipped_date": "2026-02-04",
+            "delivered_date": "2026-02-04",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7023,
+            "order_id": 20030,
+            "carrier": "FedEx",
+            "shipped_date": "2026-03-07",
+            "delivered_date": "2026-03-07",
+            "shipping_cost": 15.5
+          },
+          {
+            "shipment_id": 7024,
+            "order_id": 20031,
+            "carrier": "USPS",
+            "shipped_date": "2026-04-10",
+            "delivered_date": "2026-04-10",
+            "shipping_cost": 6.5
+          },
+          {
+            "shipment_id": 7025,
+            "order_id": 20032,
+            "carrier": "DHL",
+            "shipped_date": "2026-05-13",
+            "delivered_date": "2026-05-13",
+            "shipping_cost": 8.75
+          },
+          {
+            "shipment_id": 7026,
+            "order_id": 20033,
+            "carrier": "UPS",
+            "shipped_date": "2026-06-16",
+            "delivered_date": null,
+            "shipping_cost": 11.0
+          },
+          {
+            "shipment_id": 7027,
+            "order_id": 20034,
+            "carrier": "FedEx",
+            "shipped_date": "2026-07-19",
+            "delivered_date": "2026-07-19",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7028,
+            "order_id": 20036,
+            "carrier": "DHL",
+            "shipped_date": "2026-09-25",
+            "delivered_date": "2026-09-25",
+            "shipping_cost": 6.5
+          },
+          {
+            "shipment_id": 7029,
+            "order_id": 20039,
+            "carrier": "USPS",
+            "shipped_date": "2026-03-07",
+            "delivered_date": "2026-03-07",
+            "shipping_cost": 13.25
+          },
+          {
+            "shipment_id": 7030,
+            "order_id": 20040,
+            "carrier": "DHL",
+            "shipped_date": "2026-04-10",
+            "delivered_date": "2026-04-10",
+            "shipping_cost": 15.5
+          },
+          {
+            "shipment_id": 7031,
+            "order_id": 20002,
+            "carrier": "USPS",
+            "shipped_date": "2026-02-04",
+            "delivered_date": "2026-02-04",
+            "shipping_cost": 4.75
+          }
         ]
       },
       "queries": [
-        { "label": "Who ordered what (3 tables)", "sql": "SELECT c.name, d.drink, o.qty, o.qty * d.price AS total\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN drinks d ON d.id = o.drink_id\nORDER BY total DESC" },
-        { "label": "Spend per customer, including zero", "sql": "SELECT c.name, COUNT(o.order_id) AS orders, COALESCE(SUM(o.qty * d.price), 0) AS spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nLEFT JOIN drinks d ON d.id = o.drink_id\nGROUP BY c.name\nORDER BY spent DESC, c.name" },
-        { "label": "Drinks nobody ordered", "sql": "SELECT d.drink\nFROM drinks d\nLEFT JOIN orders o ON o.drink_id = d.id\nWHERE o.order_id IS NULL" }
+        {
+          "label": "Revenue by product category",
+          "sql": "SELECT p.category,\n       COUNT(DISTINCT oi.order_id) AS orders,\n       SUM(oi.quantity) AS units,\n       ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue\nFROM order_items oi\nJOIN products p ON p.product_id = oi.product_id\nJOIN orders o ON o.order_id = oi.order_id\nWHERE o.status <> 'cancelled'\nGROUP BY p.category\nHAVING SUM(oi.quantity * oi.unit_price) > 0\nORDER BY revenue DESC;"
+        },
+        {
+          "label": "Customers with no orders (LEFT anti-join)",
+          "sql": "SELECT c.customer_id, c.full_name, c.segment, c.signup_date\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL\nORDER BY c.customer_id;"
+        },
+        {
+          "label": "Orders with no matching customer (RIGHT anti-join)",
+          "sql": "SELECT o.order_id, o.customer_id, o.order_date, o.status, o.channel\nFROM customers c\nRIGHT JOIN orders o ON o.customer_id = c.customer_id\nWHERE c.customer_id IS NULL\nORDER BY o.order_id;"
+        },
+        {
+          "label": "Customer lifetime value (CTE)",
+          "sql": "SELECT c.full_name,\n       c.segment,\n       COUNT(DISTINCT o.order_id) AS orders,\n       ROUND(COALESCE(SUM(oi.quantity * oi.unit_price), 0), 2) AS lifetime_value\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status <> 'cancelled'\nLEFT JOIN order_items oi ON oi.order_id = o.order_id\nGROUP BY c.customer_id, c.full_name, c.segment\nORDER BY lifetime_value DESC\nLIMIT 10;"
+        },
+        {
+          "label": "Fulfillment status by carrier (FULL OUTER JOIN)",
+          "sql": "SELECT o.order_id, o.status, s.carrier, s.shipped_date, s.delivered_date\nFROM orders o\nFULL OUTER JOIN shipments s ON s.order_id = o.order_id\nORDER BY o.order_id, s.shipment_id;"
+        },
+        {
+          "label": "Orders by status and channel",
+          "sql": "SELECT status,\n       channel,\n       COUNT(*) AS orders\nFROM orders\nGROUP BY status, channel\nORDER BY status, channel;"
+        },
+        {
+          "label": "Line items whose order no longer exists",
+          "sql": "SELECT oi.item_id, oi.order_id, oi.product_id, oi.quantity\nFROM order_items oi\nLEFT JOIN orders o ON o.order_id = oi.order_id\nWHERE o.order_id IS NULL;"
+        }
       ]
     },
     {
-      "id": "music",
-      "name": "Record shelf",
-      "left": "artists",
-      "right": "albums",
-      "leftKey": "id",
-      "rightKey": "artist_id",
+      "id": "saas",
+      "name": "SaaS Subscriptions & Invoices",
+      "description": "Accounts, plans, subscriptions, invoices and payments for a B2B software company.",
+      "left": "accounts",
+      "right": "subscriptions",
+      "leftKey": "account_id",
+      "rightKey": "account_id",
       "tables": {
-        "artists": [
-          { "id": 1, "artist": "Paper Lanterns", "country": "Japan" },
-          { "id": 2, "artist": "Low Tide", "country": "Portugal" },
-          { "id": 3, "artist": "Kilowatt", "country": "Germany" },
-          { "id": 4, "artist": "Nora Vale", "country": "Canada" },
-          { "id": 5, "artist": "The Understudies", "country": "Ireland" }
+        "accounts": [
+          {
+            "account_id": 3001,
+            "company": "Northwind Labs",
+            "industry": "Software",
+            "country": "US",
+            "owner": "J. Romero",
+            "created_at": "2024-01-02"
+          },
+          {
+            "account_id": 3002,
+            "company": "Bluepeak Analytics",
+            "industry": "Analytics",
+            "country": "US",
+            "owner": "S. Okafor",
+            "created_at": "2025-02-03"
+          },
+          {
+            "account_id": 3003,
+            "company": "Harbor & Finch",
+            "industry": "Professional Services",
+            "country": "US",
+            "owner": "M. Lindqvist",
+            "created_at": "2024-03-04"
+          },
+          {
+            "account_id": 3004,
+            "company": "Quanta Retail",
+            "industry": "Retail",
+            "country": "CA",
+            "owner": "T. Chen",
+            "created_at": "2025-04-05"
+          },
+          {
+            "account_id": 3005,
+            "company": "Meridian Health IT",
+            "industry": "Healthcare",
+            "country": "US",
+            "owner": "J. Romero",
+            "created_at": "2024-05-06"
+          },
+          {
+            "account_id": 3006,
+            "company": "Lumen Freight",
+            "industry": "Logistics",
+            "country": "US",
+            "owner": "S. Okafor",
+            "created_at": "2025-06-07"
+          },
+          {
+            "account_id": 3007,
+            "company": "Atlas Legal",
+            "industry": "Legal",
+            "country": "US",
+            "owner": "M. Lindqvist",
+            "created_at": "2024-07-08"
+          },
+          {
+            "account_id": 3008,
+            "company": "Copperline Media",
+            "industry": "Media",
+            "country": "CA",
+            "owner": "T. Chen",
+            "created_at": "2025-08-09"
+          },
+          {
+            "account_id": 3009,
+            "company": "Vantage Robotics",
+            "industry": "Software",
+            "country": "US",
+            "owner": "J. Romero",
+            "created_at": "2024-09-10"
+          },
+          {
+            "account_id": 3010,
+            "company": "Brightpath EDU",
+            "industry": "Analytics",
+            "country": "US",
+            "owner": "S. Okafor",
+            "created_at": "2025-10-11"
+          },
+          {
+            "account_id": 3011,
+            "company": "Stonebridge Capital",
+            "industry": "Professional Services",
+            "country": "US",
+            "owner": "M. Lindqvist",
+            "created_at": "2024-11-12"
+          },
+          {
+            "account_id": 3012,
+            "company": "Evergreen Foods",
+            "industry": "Retail",
+            "country": "CA",
+            "owner": "T. Chen",
+            "created_at": "2025-12-13"
+          },
+          {
+            "account_id": 3013,
+            "company": "Keystone Security",
+            "industry": "Healthcare",
+            "country": "US",
+            "owner": "J. Romero",
+            "created_at": "2024-01-14"
+          },
+          {
+            "account_id": 3014,
+            "company": "Orbital Design",
+            "industry": "Logistics",
+            "country": "US",
+            "owner": "S. Okafor",
+            "created_at": "2025-02-15"
+          },
+          {
+            "account_id": 3015,
+            "company": "Pinecrest Realty",
+            "industry": "Legal",
+            "country": "US",
+            "owner": "M. Lindqvist",
+            "created_at": "2024-03-16"
+          },
+          {
+            "account_id": 3016,
+            "company": "Redwood Logistics",
+            "industry": "Media",
+            "country": "CA",
+            "owner": "T. Chen",
+            "created_at": "2025-04-17"
+          },
+          {
+            "account_id": 3017,
+            "company": "Summit HR",
+            "industry": "Software",
+            "country": "US",
+            "owner": "J. Romero",
+            "created_at": "2024-05-18"
+          },
+          {
+            "account_id": 3018,
+            "company": "Tidewater Energy",
+            "industry": "Analytics",
+            "country": "US",
+            "owner": "S. Okafor",
+            "created_at": "2025-06-19"
+          }
         ],
-        "albums": [
-          { "album_id": 11, "artist_id": 1, "title": "First Light", "year": 2016 },
-          { "album_id": 12, "artist_id": 1, "title": "Origami", "year": 2019 },
-          { "album_id": 13, "artist_id": 1, "title": "Night Market", "year": 2023 },
-          { "album_id": 14, "artist_id": 2, "title": "Salt", "year": 2018 },
-          { "album_id": 15, "artist_id": 4, "title": "Open Window", "year": 2021 },
-          { "album_id": 16, "artist_id": 8, "title": "Untitled Demo", "year": 2009 },
-          { "album_id": 17, "artist_id": null, "title": "Various: Rain Mix", "year": 2020 }
+        "plans": [
+          {
+            "plan_id": "PLN-START",
+            "plan_name": "Starter",
+            "billing_cycle": "monthly",
+            "list_price": 29.0,
+            "seat_limit": 3
+          },
+          {
+            "plan_id": "PLN-GROW",
+            "plan_name": "Growth",
+            "billing_cycle": "monthly",
+            "list_price": 99.0,
+            "seat_limit": 15
+          },
+          {
+            "plan_id": "PLN-GROW-A",
+            "plan_name": "Growth Annual",
+            "billing_cycle": "annual",
+            "list_price": 990.0,
+            "seat_limit": 15
+          },
+          {
+            "plan_id": "PLN-SCALE",
+            "plan_name": "Scale",
+            "billing_cycle": "monthly",
+            "list_price": 299.0,
+            "seat_limit": 50
+          },
+          {
+            "plan_id": "PLN-ENT",
+            "plan_name": "Enterprise",
+            "billing_cycle": "annual",
+            "list_price": 12000.0,
+            "seat_limit": null
+          }
+        ],
+        "subscriptions": [
+          {
+            "subscription_id": 4001,
+            "account_id": 3001,
+            "plan_id": "PLN-START",
+            "status": "active",
+            "seats": 2,
+            "mrr": 29.0,
+            "started_on": "2024-01-02",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4002,
+            "account_id": 3002,
+            "plan_id": "PLN-SCALE",
+            "status": "active",
+            "seats": 8,
+            "mrr": 797.33,
+            "started_on": "2025-02-03",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4003,
+            "account_id": 3003,
+            "plan_id": "PLN-GROW",
+            "status": "active",
+            "seats": 12,
+            "mrr": 396.0,
+            "started_on": "2024-03-04",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4004,
+            "account_id": 3004,
+            "plan_id": "PLN-ENT",
+            "status": "past_due",
+            "seats": 30,
+            "mrr": 1000.0,
+            "started_on": "2025-04-05",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4005,
+            "account_id": 3005,
+            "plan_id": "PLN-GROW-A",
+            "status": "canceled",
+            "seats": 120,
+            "mrr": 3300.0,
+            "started_on": "2024-05-06",
+            "canceled_on": "2026-06-30"
+          },
+          {
+            "subscription_id": 4006,
+            "account_id": 3006,
+            "plan_id": "PLN-START",
+            "status": "active",
+            "seats": 5,
+            "mrr": 48.33,
+            "started_on": "2025-06-07",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4007,
+            "account_id": 3007,
+            "plan_id": "PLN-SCALE",
+            "status": "trialing",
+            "seats": 20,
+            "mrr": 1993.33,
+            "started_on": "2024-07-08",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4008,
+            "account_id": 3008,
+            "plan_id": "PLN-GROW",
+            "status": "active",
+            "seats": 2,
+            "mrr": 99.0,
+            "started_on": "2025-08-09",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4009,
+            "account_id": 3009,
+            "plan_id": "PLN-ENT",
+            "status": "active",
+            "seats": 8,
+            "mrr": 1000.0,
+            "started_on": "2024-09-10",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4010,
+            "account_id": 3010,
+            "plan_id": "PLN-GROW-A",
+            "status": "active",
+            "seats": 12,
+            "mrr": 330.0,
+            "started_on": "2025-10-11",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4011,
+            "account_id": 3011,
+            "plan_id": "PLN-START",
+            "status": "past_due",
+            "seats": 30,
+            "mrr": 290.0,
+            "started_on": "2024-11-12",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4012,
+            "account_id": 3012,
+            "plan_id": "PLN-SCALE",
+            "status": "canceled",
+            "seats": 120,
+            "mrr": 11960.0,
+            "started_on": "2025-12-13",
+            "canceled_on": "2026-06-30"
+          },
+          {
+            "subscription_id": 4013,
+            "account_id": 3013,
+            "plan_id": "PLN-GROW",
+            "status": "active",
+            "seats": 5,
+            "mrr": 165.0,
+            "started_on": "2024-01-14",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4014,
+            "account_id": 3014,
+            "plan_id": "PLN-ENT",
+            "status": "trialing",
+            "seats": 20,
+            "mrr": 1000.0,
+            "started_on": "2025-02-15",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4015,
+            "account_id": 3015,
+            "plan_id": "PLN-GROW-A",
+            "status": "active",
+            "seats": 2,
+            "mrr": 82.5,
+            "started_on": "2024-03-16",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4016,
+            "account_id": 3002,
+            "plan_id": "PLN-START",
+            "status": "active",
+            "seats": 3,
+            "mrr": 29.0,
+            "started_on": "2026-02-01",
+            "canceled_on": null
+          },
+          {
+            "subscription_id": 4017,
+            "account_id": 3099,
+            "plan_id": "PLN-GROW",
+            "status": "active",
+            "seats": 6,
+            "mrr": 198.0,
+            "started_on": "2025-11-15",
+            "canceled_on": null
+          }
+        ],
+        "invoices": [
+          {
+            "invoice_id": 90001,
+            "subscription_id": 4001,
+            "issued_on": "2026-04-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90002,
+            "subscription_id": 4001,
+            "issued_on": "2026-05-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90003,
+            "subscription_id": 4001,
+            "issued_on": "2026-06-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90004,
+            "subscription_id": 4001,
+            "issued_on": "2026-07-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-07-06"
+          },
+          {
+            "invoice_id": 90005,
+            "subscription_id": 4002,
+            "issued_on": "2026-04-01",
+            "amount": 797.33,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90006,
+            "subscription_id": 4002,
+            "issued_on": "2026-05-01",
+            "amount": 797.33,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90007,
+            "subscription_id": 4003,
+            "issued_on": "2026-04-01",
+            "amount": 396.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90008,
+            "subscription_id": 4003,
+            "issued_on": "2026-05-01",
+            "amount": 396.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90009,
+            "subscription_id": 4003,
+            "issued_on": "2026-06-01",
+            "amount": 396.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90010,
+            "subscription_id": 4004,
+            "issued_on": "2026-04-01",
+            "amount": 1000.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90011,
+            "subscription_id": 4004,
+            "issued_on": "2026-05-01",
+            "amount": 1000.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90012,
+            "subscription_id": 4004,
+            "issued_on": "2026-06-01",
+            "amount": 1000.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90013,
+            "subscription_id": 4004,
+            "issued_on": "2026-07-01",
+            "amount": 1000.0,
+            "status": "open",
+            "paid_on": null
+          },
+          {
+            "invoice_id": 90014,
+            "subscription_id": 4005,
+            "issued_on": "2026-04-01",
+            "amount": 3300.0,
+            "status": "void",
+            "paid_on": null
+          },
+          {
+            "invoice_id": 90015,
+            "subscription_id": 4005,
+            "issued_on": "2026-05-01",
+            "amount": 3300.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90016,
+            "subscription_id": 4006,
+            "issued_on": "2026-04-01",
+            "amount": 48.33,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90017,
+            "subscription_id": 4006,
+            "issued_on": "2026-05-01",
+            "amount": 48.33,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90018,
+            "subscription_id": 4006,
+            "issued_on": "2026-06-01",
+            "amount": 48.33,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90019,
+            "subscription_id": 4008,
+            "issued_on": "2026-04-01",
+            "amount": 99.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90020,
+            "subscription_id": 4008,
+            "issued_on": "2026-05-01",
+            "amount": 99.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90021,
+            "subscription_id": 4009,
+            "issued_on": "2026-04-01",
+            "amount": 1000.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90022,
+            "subscription_id": 4009,
+            "issued_on": "2026-05-01",
+            "amount": 1000.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90023,
+            "subscription_id": 4009,
+            "issued_on": "2026-06-01",
+            "amount": 1000.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90024,
+            "subscription_id": 4010,
+            "issued_on": "2026-04-01",
+            "amount": 330.0,
+            "status": "void",
+            "paid_on": null
+          },
+          {
+            "invoice_id": 90025,
+            "subscription_id": 4010,
+            "issued_on": "2026-05-01",
+            "amount": 330.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90026,
+            "subscription_id": 4010,
+            "issued_on": "2026-06-01",
+            "amount": 330.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90027,
+            "subscription_id": 4010,
+            "issued_on": "2026-07-01",
+            "amount": 330.0,
+            "status": "paid",
+            "paid_on": "2026-07-06"
+          },
+          {
+            "invoice_id": 90028,
+            "subscription_id": 4011,
+            "issued_on": "2026-04-01",
+            "amount": 290.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90029,
+            "subscription_id": 4011,
+            "issued_on": "2026-05-01",
+            "amount": 290.0,
+            "status": "open",
+            "paid_on": null
+          },
+          {
+            "invoice_id": 90030,
+            "subscription_id": 4012,
+            "issued_on": "2026-04-01",
+            "amount": 11960.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90031,
+            "subscription_id": 4012,
+            "issued_on": "2026-05-01",
+            "amount": 11960.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90032,
+            "subscription_id": 4012,
+            "issued_on": "2026-06-01",
+            "amount": 11960.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90033,
+            "subscription_id": 4013,
+            "issued_on": "2026-04-01",
+            "amount": 165.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90034,
+            "subscription_id": 4013,
+            "issued_on": "2026-05-01",
+            "amount": 165.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90035,
+            "subscription_id": 4013,
+            "issued_on": "2026-06-01",
+            "amount": 165.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90036,
+            "subscription_id": 4013,
+            "issued_on": "2026-07-01",
+            "amount": 165.0,
+            "status": "paid",
+            "paid_on": "2026-07-06"
+          },
+          {
+            "invoice_id": 90037,
+            "subscription_id": 4015,
+            "issued_on": "2026-04-01",
+            "amount": 82.5,
+            "status": "void",
+            "paid_on": null
+          },
+          {
+            "invoice_id": 90038,
+            "subscription_id": 4015,
+            "issued_on": "2026-05-01",
+            "amount": 82.5,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90039,
+            "subscription_id": 4015,
+            "issued_on": "2026-06-01",
+            "amount": 82.5,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90040,
+            "subscription_id": 4016,
+            "issued_on": "2026-04-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90041,
+            "subscription_id": 4016,
+            "issued_on": "2026-05-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90042,
+            "subscription_id": 4016,
+            "issued_on": "2026-06-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-06-05"
+          },
+          {
+            "invoice_id": 90043,
+            "subscription_id": 4016,
+            "issued_on": "2026-07-01",
+            "amount": 29.0,
+            "status": "paid",
+            "paid_on": "2026-07-06"
+          },
+          {
+            "invoice_id": 90044,
+            "subscription_id": 4017,
+            "issued_on": "2026-04-01",
+            "amount": 198.0,
+            "status": "paid",
+            "paid_on": "2026-04-03"
+          },
+          {
+            "invoice_id": 90045,
+            "subscription_id": 4017,
+            "issued_on": "2026-05-01",
+            "amount": 198.0,
+            "status": "paid",
+            "paid_on": "2026-05-04"
+          },
+          {
+            "invoice_id": 90046,
+            "subscription_id": null,
+            "issued_on": "2026-07-01",
+            "amount": 450.0,
+            "status": "paid",
+            "paid_on": "2026-07-02"
+          }
+        ],
+        "payments": [
+          {
+            "payment_id": 60001,
+            "invoice_id": 90001,
+            "paid_on": "2026-04-03",
+            "amount": 29.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60002,
+            "invoice_id": 90002,
+            "paid_on": "2026-05-04",
+            "amount": 29.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60003,
+            "invoice_id": 90003,
+            "paid_on": "2026-06-05",
+            "amount": 29.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60004,
+            "invoice_id": 90004,
+            "paid_on": "2026-07-06",
+            "amount": 29.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60005,
+            "invoice_id": 90005,
+            "paid_on": "2026-04-03",
+            "amount": 797.33,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60006,
+            "invoice_id": 90006,
+            "paid_on": "2026-05-04",
+            "amount": 797.33,
+            "method": "card"
+          },
+          {
+            "payment_id": 60007,
+            "invoice_id": 90007,
+            "paid_on": "2026-04-03",
+            "amount": 396.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60008,
+            "invoice_id": 90008,
+            "paid_on": "2026-05-04",
+            "amount": 396.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60009,
+            "invoice_id": 90009,
+            "paid_on": "2026-06-05",
+            "amount": 396.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60010,
+            "invoice_id": 90010,
+            "paid_on": "2026-04-03",
+            "amount": 1000.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60011,
+            "invoice_id": 90011,
+            "paid_on": "2026-05-04",
+            "amount": 1000.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60012,
+            "invoice_id": 90012,
+            "paid_on": "2026-06-05",
+            "amount": 1000.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60013,
+            "invoice_id": 90015,
+            "paid_on": "2026-05-04",
+            "amount": 3300.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60014,
+            "invoice_id": 90016,
+            "paid_on": "2026-04-03",
+            "amount": 48.33,
+            "method": "card"
+          },
+          {
+            "payment_id": 60015,
+            "invoice_id": 90017,
+            "paid_on": "2026-05-04",
+            "amount": 48.33,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60016,
+            "invoice_id": 90018,
+            "paid_on": "2026-06-05",
+            "amount": 48.33,
+            "method": "card"
+          },
+          {
+            "payment_id": 60017,
+            "invoice_id": 90019,
+            "paid_on": "2026-04-03",
+            "amount": 99.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60018,
+            "invoice_id": 90020,
+            "paid_on": "2026-05-04",
+            "amount": 99.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60019,
+            "invoice_id": 90021,
+            "paid_on": "2026-04-03",
+            "amount": 1000.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60020,
+            "invoice_id": 90022,
+            "paid_on": "2026-05-04",
+            "amount": 1000.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60021,
+            "invoice_id": 90023,
+            "paid_on": "2026-06-05",
+            "amount": 1000.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60022,
+            "invoice_id": 90025,
+            "paid_on": "2026-05-04",
+            "amount": 330.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60023,
+            "invoice_id": 90026,
+            "paid_on": "2026-06-05",
+            "amount": 330.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60024,
+            "invoice_id": 90027,
+            "paid_on": "2026-07-06",
+            "amount": 330.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60025,
+            "invoice_id": 90028,
+            "paid_on": "2026-04-03",
+            "amount": 290.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60026,
+            "invoice_id": 90030,
+            "paid_on": "2026-04-03",
+            "amount": 11960.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60027,
+            "invoice_id": 90031,
+            "paid_on": "2026-05-04",
+            "amount": 11960.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60028,
+            "invoice_id": 90032,
+            "paid_on": "2026-06-05",
+            "amount": 11960.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60029,
+            "invoice_id": 90033,
+            "paid_on": "2026-04-03",
+            "amount": 165.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60030,
+            "invoice_id": 90034,
+            "paid_on": "2026-05-04",
+            "amount": 165.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60031,
+            "invoice_id": 90035,
+            "paid_on": "2026-06-05",
+            "amount": 165.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60032,
+            "invoice_id": 90036,
+            "paid_on": "2026-07-06",
+            "amount": 165.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60033,
+            "invoice_id": 90038,
+            "paid_on": "2026-05-04",
+            "amount": 82.5,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60034,
+            "invoice_id": 90039,
+            "paid_on": "2026-06-05",
+            "amount": 82.5,
+            "method": "card"
+          },
+          {
+            "payment_id": 60035,
+            "invoice_id": 90040,
+            "paid_on": "2026-04-03",
+            "amount": 29.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60036,
+            "invoice_id": 90041,
+            "paid_on": "2026-05-04",
+            "amount": 29.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60037,
+            "invoice_id": 90042,
+            "paid_on": "2026-06-05",
+            "amount": 29.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60038,
+            "invoice_id": 90043,
+            "paid_on": "2026-07-06",
+            "amount": 29.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60039,
+            "invoice_id": 90044,
+            "paid_on": "2026-04-03",
+            "amount": 198.0,
+            "method": "wire"
+          },
+          {
+            "payment_id": 60040,
+            "invoice_id": 90045,
+            "paid_on": "2026-05-04",
+            "amount": 198.0,
+            "method": "card"
+          },
+          {
+            "payment_id": 60041,
+            "invoice_id": 90046,
+            "paid_on": "2026-07-02",
+            "amount": 450.0,
+            "method": "ach"
+          },
+          {
+            "payment_id": 60042,
+            "invoice_id": 90013,
+            "paid_on": "2026-07-10",
+            "amount": 500.0,
+            "method": "card"
+          }
         ]
       },
       "queries": [
-        { "label": "Albums per artist", "sql": "SELECT a.artist, COUNT(b.album_id) AS albums, MAX(b.year) AS latest\nFROM artists a\nLEFT JOIN albums b ON b.artist_id = a.id\nGROUP BY a.artist\nORDER BY albums DESC, a.artist" },
-        { "label": "Since 2018 only", "sql": "SELECT a.artist, b.title, b.year\nFROM artists a\nJOIN albums b ON b.artist_id = a.id\nWHERE b.year >= 2018\nORDER BY b.year" },
-        { "label": "Filter in ON, not WHERE", "sql": "SELECT a.artist, b.title\nFROM artists a\nLEFT JOIN albums b\n  ON b.artist_id = a.id AND b.year >= 2020" }
+        {
+          "label": "MRR by plan",
+          "sql": "SELECT p.plan_name,\n       COUNT(s.subscription_id) AS subscriptions,\n       SUM(s.seats) AS seats,\n       ROUND(SUM(s.mrr), 2) AS mrr\nFROM plans p\nLEFT JOIN subscriptions s ON s.plan_id = p.plan_id AND s.status IN ('active', 'past_due')\nGROUP BY p.plan_id, p.plan_name\nORDER BY mrr DESC;"
+        },
+        {
+          "label": "Accounts without a subscription",
+          "sql": "SELECT a.account_id, a.company, a.owner, a.created_at\nFROM accounts a\nLEFT JOIN subscriptions s ON s.account_id = a.account_id\nWHERE s.subscription_id IS NULL\nORDER BY a.account_id;"
+        },
+        {
+          "label": "Outstanding invoice balances",
+          "sql": "SELECT i.invoice_id,\n       a.company,\n       i.issued_on,\n       i.amount,\n       ROUND(COALESCE(SUM(p.amount), 0), 2) AS paid,\n       ROUND(i.amount - COALESCE(SUM(p.amount), 0), 2) AS balance_due\nFROM invoices i\nLEFT JOIN payments p ON p.invoice_id = i.invoice_id\nLEFT JOIN subscriptions s ON s.subscription_id = i.subscription_id\nLEFT JOIN accounts a ON a.account_id = s.account_id\nWHERE i.status = 'open'\nGROUP BY i.invoice_id, a.company, i.issued_on, i.amount\nORDER BY balance_due DESC;"
+        },
+        {
+          "label": "Subscriptions for deleted accounts",
+          "sql": "SELECT s.subscription_id, s.account_id, s.plan_id, s.status, s.mrr\nFROM accounts a\nRIGHT JOIN subscriptions s ON s.account_id = a.account_id\nWHERE a.account_id IS NULL;"
+        },
+        {
+          "label": "Collected revenue by month",
+          "sql": "SELECT paid_on AS month,\n       COUNT(*) AS payments,\n       ROUND(SUM(amount), 2) AS collected\nFROM payments\nGROUP BY month\nORDER BY month;"
+        },
+        {
+          "label": "Invoice reconciliation (FULL OUTER JOIN)",
+          "sql": "SELECT i.invoice_id, i.status, i.amount AS invoiced, p.payment_id, p.amount AS received\nFROM invoices i\nFULL OUTER JOIN payments p ON p.invoice_id = i.invoice_id\nWHERE i.status IS NULL OR i.status <> 'paid' OR p.payment_id IS NULL\nORDER BY i.invoice_id;"
+        }
       ]
     },
     {
-      "id": "library",
-      "name": "Tool library",
-      "left": "tools",
-      "right": "loans",
-      "leftKey": "tool_id",
-      "rightKey": "tool_id",
+      "id": "clinic",
+      "name": "Clinic Patients & Appointments",
+      "description": "Patients, providers, appointments and encounters for an outpatient clinic.",
+      "left": "patients",
+      "right": "appointments",
+      "leftKey": "patient_id",
+      "rightKey": "patient_id",
       "tables": {
-        "tools": [
-          { "tool_id": "T1", "tool": "Cordless drill", "kind": "Power" },
-          { "tool_id": "T2", "tool": "Tile cutter", "kind": "Hand" },
-          { "tool_id": "T3", "tool": "Pressure washer", "kind": "Power" },
-          { "tool_id": "T4", "tool": "Stud finder", "kind": "Measure" },
-          { "tool_id": "T5", "tool": "Pipe wrench", "kind": "Hand" },
-          { "tool_id": "T6", "tool": "Laser level", "kind": "Measure" }
+        "patients": [
+          {
+            "patient_id": 5001,
+            "full_name": "Carter, Ava",
+            "birth_year": 1945,
+            "sex": "M",
+            "insurer": "Blue Cross",
+            "primary_provider_id": 101,
+            "registered_on": "2022-01-01"
+          },
+          {
+            "patient_id": 5002,
+            "full_name": "Muller, Ethan",
+            "birth_year": 1956,
+            "sex": "F",
+            "insurer": "Aetna",
+            "primary_provider_id": 102,
+            "registered_on": "2023-02-04"
+          },
+          {
+            "patient_id": 5003,
+            "full_name": "Okafor, Owen",
+            "birth_year": 1967,
+            "sex": "M",
+            "insurer": "UnitedHealthcare",
+            "primary_provider_id": 103,
+            "registered_on": "2024-03-07"
+          },
+          {
+            "patient_id": 5004,
+            "full_name": "Ivanov, Iris",
+            "birth_year": 1978,
+            "sex": "F",
+            "insurer": "Cigna",
+            "primary_provider_id": 104,
+            "registered_on": "2025-04-10"
+          },
+          {
+            "patient_id": 5005,
+            "full_name": "Park, Olivia",
+            "birth_year": 1989,
+            "sex": "M",
+            "insurer": "Medicare",
+            "primary_provider_id": 105,
+            "registered_on": "2022-05-13"
+          },
+          {
+            "patient_id": 5006,
+            "full_name": "Nguyen, Aria",
+            "birth_year": 2000,
+            "sex": "F",
+            "insurer": "Self-pay",
+            "primary_provider_id": 106,
+            "registered_on": "2023-06-16"
+          },
+          {
+            "patient_id": 5007,
+            "full_name": "Rossi, Jack",
+            "birth_year": 1951,
+            "sex": "M",
+            "insurer": "Blue Cross",
+            "primary_provider_id": 101,
+            "registered_on": "2024-07-19"
+          },
+          {
+            "patient_id": 5008,
+            "full_name": "Tanaka, Liam",
+            "birth_year": 1962,
+            "sex": "F",
+            "insurer": "Aetna",
+            "primary_provider_id": 102,
+            "registered_on": "2025-08-22"
+          },
+          {
+            "patient_id": 5009,
+            "full_name": "Khan, Mia",
+            "birth_year": 1973,
+            "sex": "M",
+            "insurer": "UnitedHealthcare",
+            "primary_provider_id": null,
+            "registered_on": "2022-09-25"
+          },
+          {
+            "patient_id": 5010,
+            "full_name": "Quinn, Zoe",
+            "birth_year": 1984,
+            "sex": "F",
+            "insurer": "Cigna",
+            "primary_provider_id": 104,
+            "registered_on": "2023-10-01"
+          },
+          {
+            "patient_id": 5011,
+            "full_name": "Patel, Cole",
+            "birth_year": 1995,
+            "sex": "M",
+            "insurer": "Medicare",
+            "primary_provider_id": 105,
+            "registered_on": "2024-11-04"
+          },
+          {
+            "patient_id": 5012,
+            "full_name": "Silva, Mason",
+            "birth_year": 1946,
+            "sex": "F",
+            "insurer": "Self-pay",
+            "primary_provider_id": 106,
+            "registered_on": "2025-12-07"
+          },
+          {
+            "patient_id": 5013,
+            "full_name": "Berg, Leo",
+            "birth_year": 1957,
+            "sex": "M",
+            "insurer": "Blue Cross",
+            "primary_provider_id": 101,
+            "registered_on": "2022-01-10"
+          },
+          {
+            "patient_id": 5014,
+            "full_name": "Lopez, Luna",
+            "birth_year": 1968,
+            "sex": "F",
+            "insurer": "Aetna",
+            "primary_provider_id": 102,
+            "registered_on": "2023-02-13"
+          },
+          {
+            "patient_id": 5015,
+            "full_name": "Reed, Noah",
+            "birth_year": 1979,
+            "sex": "M",
+            "insurer": "UnitedHealthcare",
+            "primary_provider_id": 103,
+            "registered_on": "2024-03-16"
+          },
+          {
+            "patient_id": 5016,
+            "full_name": "Garcia, Lucas",
+            "birth_year": 1990,
+            "sex": "F",
+            "insurer": "Cigna",
+            "primary_provider_id": 104,
+            "registered_on": "2025-04-19"
+          },
+          {
+            "patient_id": 5017,
+            "full_name": "Novak, Eli",
+            "birth_year": 2001,
+            "sex": "M",
+            "insurer": "Medicare",
+            "primary_provider_id": 105,
+            "registered_on": "2022-05-22"
+          },
+          {
+            "patient_id": 5018,
+            "full_name": "Costa, Hazel",
+            "birth_year": 1952,
+            "sex": "F",
+            "insurer": "Self-pay",
+            "primary_provider_id": 106,
+            "registered_on": "2023-06-25"
+          },
+          {
+            "patient_id": 5019,
+            "full_name": "Meyer, Sofia",
+            "birth_year": 1963,
+            "sex": "M",
+            "insurer": "Blue Cross",
+            "primary_provider_id": 101,
+            "registered_on": "2024-07-01"
+          },
+          {
+            "patient_id": 5020,
+            "full_name": "Sato, Nora",
+            "birth_year": 1974,
+            "sex": "F",
+            "insurer": "Aetna",
+            "primary_provider_id": null,
+            "registered_on": "2025-08-04"
+          },
+          {
+            "patient_id": 5021,
+            "full_name": "Kim, Finn",
+            "birth_year": 1985,
+            "sex": "M",
+            "insurer": "UnitedHealthcare",
+            "primary_provider_id": 103,
+            "registered_on": "2022-09-07"
+          },
+          {
+            "patient_id": 5022,
+            "full_name": "Haddad, Emma",
+            "birth_year": 1996,
+            "sex": "F",
+            "insurer": "Cigna",
+            "primary_provider_id": 104,
+            "registered_on": "2023-10-10"
+          }
         ],
-        "loans": [
-          { "loan": 1, "tool_id": "T1", "borrower": "Priya", "days": 3 },
-          { "loan": 2, "tool_id": "T3", "borrower": "Marcus", "days": 1 },
-          { "loan": 3, "tool_id": "T1", "borrower": "Sofia", "days": 5 },
-          { "loan": 4, "tool_id": "T6", "borrower": "Priya", "days": 2 },
-          { "loan": 5, "tool_id": "T9", "borrower": "Owen", "days": 4 }
+        "providers": [
+          {
+            "provider_id": 101,
+            "provider_name": "Dr. Helen Marsh",
+            "specialty": "Family Medicine",
+            "department": "Primary Care"
+          },
+          {
+            "provider_id": 102,
+            "provider_name": "Dr. Omar Farouk",
+            "specialty": "Cardiology",
+            "department": "Cardiology"
+          },
+          {
+            "provider_id": 103,
+            "provider_name": "Dr. Priya Raman",
+            "specialty": "Pediatrics",
+            "department": "Primary Care"
+          },
+          {
+            "provider_id": 104,
+            "provider_name": "Dr. Daniel Cho",
+            "specialty": "Orthopedics",
+            "department": "Surgery"
+          },
+          {
+            "provider_id": 105,
+            "provider_name": "Dr. Lucia Moreno",
+            "specialty": "Dermatology",
+            "department": "Specialty Care"
+          },
+          {
+            "provider_id": 106,
+            "provider_name": "Dr. Samuel Adeyemi",
+            "specialty": "Endocrinology",
+            "department": "Specialty Care"
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 80001,
+            "patient_id": 5001,
+            "provider_id": 101,
+            "appointment_date": "2026-01-01",
+            "start_time": "08:00",
+            "reason": "Annual physical",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80002,
+            "patient_id": 5008,
+            "provider_id": 106,
+            "appointment_date": "2026-02-06",
+            "start_time": "09:15",
+            "reason": "Follow-up",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80003,
+            "patient_id": 5015,
+            "provider_id": 105,
+            "appointment_date": "2026-03-11",
+            "start_time": "10:30",
+            "reason": "Consultation",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80004,
+            "patient_id": 5004,
+            "provider_id": 104,
+            "appointment_date": "2026-04-16",
+            "start_time": "11:45",
+            "reason": "Lab review",
+            "status": "no_show"
+          },
+          {
+            "appointment_id": 80005,
+            "patient_id": 5011,
+            "provider_id": 103,
+            "appointment_date": "2026-05-21",
+            "start_time": "12:00",
+            "reason": "Vaccination",
+            "status": "cancelled"
+          },
+          {
+            "appointment_id": 80006,
+            "patient_id": 5018,
+            "provider_id": 102,
+            "appointment_date": "2026-06-26",
+            "start_time": "13:15",
+            "reason": "Post-op check",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80007,
+            "patient_id": 5007,
+            "provider_id": 101,
+            "appointment_date": "2026-07-04",
+            "start_time": "14:30",
+            "reason": "Annual physical",
+            "status": "scheduled"
+          },
+          {
+            "appointment_id": 80008,
+            "patient_id": 5014,
+            "provider_id": 106,
+            "appointment_date": "2026-08-09",
+            "start_time": "15:45",
+            "reason": "Follow-up",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80009,
+            "patient_id": 5003,
+            "provider_id": 105,
+            "appointment_date": "2026-09-14",
+            "start_time": "16:00",
+            "reason": "Consultation",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80010,
+            "patient_id": 5090,
+            "provider_id": 104,
+            "appointment_date": "2026-10-19",
+            "start_time": "08:15",
+            "reason": "Lab review",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80011,
+            "patient_id": 5017,
+            "provider_id": 103,
+            "appointment_date": "2026-01-24",
+            "start_time": "09:30",
+            "reason": "Vaccination",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80012,
+            "patient_id": 5006,
+            "provider_id": 102,
+            "appointment_date": "2026-02-02",
+            "start_time": "10:45",
+            "reason": "Post-op check",
+            "status": "no_show"
+          },
+          {
+            "appointment_id": 80013,
+            "patient_id": 5013,
+            "provider_id": 101,
+            "appointment_date": "2026-03-07",
+            "start_time": "11:00",
+            "reason": "Annual physical",
+            "status": "cancelled"
+          },
+          {
+            "appointment_id": 80014,
+            "patient_id": 5002,
+            "provider_id": 106,
+            "appointment_date": "2026-04-12",
+            "start_time": "12:15",
+            "reason": "Follow-up",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80015,
+            "patient_id": 5009,
+            "provider_id": null,
+            "appointment_date": "2026-05-17",
+            "start_time": "13:30",
+            "reason": "Consultation",
+            "status": "scheduled"
+          },
+          {
+            "appointment_id": 80016,
+            "patient_id": 5016,
+            "provider_id": 104,
+            "appointment_date": "2026-06-22",
+            "start_time": "14:45",
+            "reason": "Lab review",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80017,
+            "patient_id": 5005,
+            "provider_id": 103,
+            "appointment_date": "2026-07-27",
+            "start_time": "15:00",
+            "reason": "Vaccination",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80018,
+            "patient_id": 5012,
+            "provider_id": 102,
+            "appointment_date": "2026-08-05",
+            "start_time": "16:15",
+            "reason": "Post-op check",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80019,
+            "patient_id": 5001,
+            "provider_id": 101,
+            "appointment_date": "2026-09-10",
+            "start_time": "08:30",
+            "reason": "Annual physical",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80020,
+            "patient_id": 5008,
+            "provider_id": 106,
+            "appointment_date": "2026-10-15",
+            "start_time": "09:45",
+            "reason": "Follow-up",
+            "status": "no_show"
+          },
+          {
+            "appointment_id": 80021,
+            "patient_id": 5015,
+            "provider_id": 105,
+            "appointment_date": "2026-01-20",
+            "start_time": "10:00",
+            "reason": "Consultation",
+            "status": "cancelled"
+          },
+          {
+            "appointment_id": 80022,
+            "patient_id": 5004,
+            "provider_id": 104,
+            "appointment_date": "2026-02-25",
+            "start_time": "11:15",
+            "reason": "Lab review",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80023,
+            "patient_id": 5011,
+            "provider_id": 103,
+            "appointment_date": "2026-03-03",
+            "start_time": "12:30",
+            "reason": "Vaccination",
+            "status": "scheduled"
+          },
+          {
+            "appointment_id": 80024,
+            "patient_id": 5018,
+            "provider_id": 102,
+            "appointment_date": "2026-04-08",
+            "start_time": "13:45",
+            "reason": "Post-op check",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80025,
+            "patient_id": 5007,
+            "provider_id": 101,
+            "appointment_date": "2026-05-13",
+            "start_time": "14:00",
+            "reason": "Annual physical",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80026,
+            "patient_id": 5014,
+            "provider_id": 106,
+            "appointment_date": "2026-06-18",
+            "start_time": "15:15",
+            "reason": "Follow-up",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80027,
+            "patient_id": 5003,
+            "provider_id": 105,
+            "appointment_date": "2026-07-23",
+            "start_time": "16:30",
+            "reason": "Consultation",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80028,
+            "patient_id": 5010,
+            "provider_id": 104,
+            "appointment_date": "2026-08-01",
+            "start_time": "08:45",
+            "reason": "Lab review",
+            "status": "no_show"
+          },
+          {
+            "appointment_id": 80029,
+            "patient_id": 5017,
+            "provider_id": 103,
+            "appointment_date": "2026-09-06",
+            "start_time": "09:00",
+            "reason": "Vaccination",
+            "status": "cancelled"
+          },
+          {
+            "appointment_id": 80030,
+            "patient_id": 5006,
+            "provider_id": 102,
+            "appointment_date": "2026-10-11",
+            "start_time": "10:15",
+            "reason": "Post-op check",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80031,
+            "patient_id": 5090,
+            "provider_id": 101,
+            "appointment_date": "2026-01-16",
+            "start_time": "11:30",
+            "reason": "Annual physical",
+            "status": "scheduled"
+          },
+          {
+            "appointment_id": 80032,
+            "patient_id": 5002,
+            "provider_id": 106,
+            "appointment_date": "2026-02-21",
+            "start_time": "12:45",
+            "reason": "Follow-up",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80033,
+            "patient_id": 5009,
+            "provider_id": 105,
+            "appointment_date": "2026-03-26",
+            "start_time": "13:00",
+            "reason": "Consultation",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80034,
+            "patient_id": 5016,
+            "provider_id": 104,
+            "appointment_date": "2026-04-04",
+            "start_time": "14:15",
+            "reason": "Lab review",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80035,
+            "patient_id": 5005,
+            "provider_id": 103,
+            "appointment_date": "2026-05-09",
+            "start_time": "15:30",
+            "reason": "Vaccination",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80036,
+            "patient_id": 5012,
+            "provider_id": 102,
+            "appointment_date": "2026-06-14",
+            "start_time": "16:45",
+            "reason": "Post-op check",
+            "status": "no_show"
+          },
+          {
+            "appointment_id": 80037,
+            "patient_id": 5001,
+            "provider_id": 101,
+            "appointment_date": "2026-07-19",
+            "start_time": "08:00",
+            "reason": "Annual physical",
+            "status": "cancelled"
+          },
+          {
+            "appointment_id": 80038,
+            "patient_id": 5008,
+            "provider_id": 106,
+            "appointment_date": "2026-08-24",
+            "start_time": "09:15",
+            "reason": "Follow-up",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80039,
+            "patient_id": 5015,
+            "provider_id": 105,
+            "appointment_date": "2026-09-02",
+            "start_time": "10:30",
+            "reason": "Consultation",
+            "status": "scheduled"
+          },
+          {
+            "appointment_id": 80040,
+            "patient_id": 5004,
+            "provider_id": 104,
+            "appointment_date": "2026-10-07",
+            "start_time": "11:45",
+            "reason": "Lab review",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80041,
+            "patient_id": 5011,
+            "provider_id": 103,
+            "appointment_date": "2026-01-12",
+            "start_time": "12:00",
+            "reason": "Vaccination",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80042,
+            "patient_id": 5018,
+            "provider_id": 102,
+            "appointment_date": "2026-02-17",
+            "start_time": "13:15",
+            "reason": "Post-op check",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80043,
+            "patient_id": 5007,
+            "provider_id": 101,
+            "appointment_date": "2026-03-22",
+            "start_time": "14:30",
+            "reason": "Annual physical",
+            "status": "completed"
+          },
+          {
+            "appointment_id": 80044,
+            "patient_id": 5014,
+            "provider_id": 106,
+            "appointment_date": "2026-04-27",
+            "start_time": "15:45",
+            "reason": "Follow-up",
+            "status": "no_show"
+          },
+          {
+            "appointment_id": 80045,
+            "patient_id": 5003,
+            "provider_id": 105,
+            "appointment_date": "2026-05-05",
+            "start_time": "16:00",
+            "reason": "Consultation",
+            "status": "cancelled"
+          },
+          {
+            "appointment_id": 80046,
+            "patient_id": 5010,
+            "provider_id": 104,
+            "appointment_date": "2026-06-10",
+            "start_time": "08:15",
+            "reason": "Lab review",
+            "status": "completed"
+          }
+        ],
+        "encounters": [
+          {
+            "encounter_id": 70001,
+            "appointment_id": 80001,
+            "diagnosis_code": "I10",
+            "duration_min": 20,
+            "billed_amount": 185.0
+          },
+          {
+            "encounter_id": 70002,
+            "appointment_id": 80002,
+            "diagnosis_code": "E11.9",
+            "duration_min": 30,
+            "billed_amount": 240.0
+          },
+          {
+            "encounter_id": 70003,
+            "appointment_id": 80003,
+            "diagnosis_code": "M54.5",
+            "duration_min": 45,
+            "billed_amount": 95.0
+          },
+          {
+            "encounter_id": 70004,
+            "appointment_id": 80006,
+            "diagnosis_code": "J06.9",
+            "duration_min": 60,
+            "billed_amount": 310.0
+          },
+          {
+            "encounter_id": 70005,
+            "appointment_id": 80008,
+            "diagnosis_code": "L20.9",
+            "duration_min": 15,
+            "billed_amount": 120.0
+          },
+          {
+            "encounter_id": 70006,
+            "appointment_id": 80009,
+            "diagnosis_code": "Z23",
+            "duration_min": 20,
+            "billed_amount": 185.0
+          },
+          {
+            "encounter_id": 70007,
+            "appointment_id": 80010,
+            "diagnosis_code": "Z00.00",
+            "duration_min": 30,
+            "billed_amount": 240.0
+          },
+          {
+            "encounter_id": 70008,
+            "appointment_id": 80011,
+            "diagnosis_code": "I10",
+            "duration_min": 45,
+            "billed_amount": 95.0
+          },
+          {
+            "encounter_id": 70009,
+            "appointment_id": 80014,
+            "diagnosis_code": "E11.9",
+            "duration_min": 60,
+            "billed_amount": 310.0
+          },
+          {
+            "encounter_id": 70010,
+            "appointment_id": 80016,
+            "diagnosis_code": "M54.5",
+            "duration_min": 15,
+            "billed_amount": 120.0
+          },
+          {
+            "encounter_id": 70011,
+            "appointment_id": 80017,
+            "diagnosis_code": "J06.9",
+            "duration_min": 20,
+            "billed_amount": 185.0
+          },
+          {
+            "encounter_id": 70012,
+            "appointment_id": 80018,
+            "diagnosis_code": "L20.9",
+            "duration_min": 30,
+            "billed_amount": 240.0
+          },
+          {
+            "encounter_id": 70013,
+            "appointment_id": 80019,
+            "diagnosis_code": "Z23",
+            "duration_min": 45,
+            "billed_amount": 95.0
+          },
+          {
+            "encounter_id": 70014,
+            "appointment_id": 80022,
+            "diagnosis_code": "Z00.00",
+            "duration_min": 60,
+            "billed_amount": 310.0
+          },
+          {
+            "encounter_id": 70015,
+            "appointment_id": 80024,
+            "diagnosis_code": "I10",
+            "duration_min": 15,
+            "billed_amount": 120.0
+          },
+          {
+            "encounter_id": 70016,
+            "appointment_id": 80025,
+            "diagnosis_code": "E11.9",
+            "duration_min": 20,
+            "billed_amount": 185.0
+          },
+          {
+            "encounter_id": 70017,
+            "appointment_id": 80026,
+            "diagnosis_code": "M54.5",
+            "duration_min": 30,
+            "billed_amount": 240.0
+          },
+          {
+            "encounter_id": 70018,
+            "appointment_id": 80027,
+            "diagnosis_code": "J06.9",
+            "duration_min": 45,
+            "billed_amount": 95.0
+          },
+          {
+            "encounter_id": 70019,
+            "appointment_id": 80030,
+            "diagnosis_code": "L20.9",
+            "duration_min": 60,
+            "billed_amount": 310.0
+          },
+          {
+            "encounter_id": 70020,
+            "appointment_id": 80032,
+            "diagnosis_code": "Z23",
+            "duration_min": 15,
+            "billed_amount": 120.0
+          },
+          {
+            "encounter_id": 70021,
+            "appointment_id": 80033,
+            "diagnosis_code": "Z00.00",
+            "duration_min": 20,
+            "billed_amount": 185.0
+          },
+          {
+            "encounter_id": 70022,
+            "appointment_id": 80034,
+            "diagnosis_code": "I10",
+            "duration_min": 30,
+            "billed_amount": 240.0
+          },
+          {
+            "encounter_id": 70023,
+            "appointment_id": 80035,
+            "diagnosis_code": "E11.9",
+            "duration_min": 45,
+            "billed_amount": 95.0
+          },
+          {
+            "encounter_id": 70024,
+            "appointment_id": 80038,
+            "diagnosis_code": "M54.5",
+            "duration_min": 60,
+            "billed_amount": 310.0
+          },
+          {
+            "encounter_id": 70025,
+            "appointment_id": 80040,
+            "diagnosis_code": "J06.9",
+            "duration_min": 15,
+            "billed_amount": 120.0
+          },
+          {
+            "encounter_id": 70026,
+            "appointment_id": 80041,
+            "diagnosis_code": "L20.9",
+            "duration_min": 20,
+            "billed_amount": 185.0
+          },
+          {
+            "encounter_id": 70027,
+            "appointment_id": 80042,
+            "diagnosis_code": "Z23",
+            "duration_min": 30,
+            "billed_amount": 240.0
+          },
+          {
+            "encounter_id": 70028,
+            "appointment_id": 80043,
+            "diagnosis_code": "Z00.00",
+            "duration_min": 45,
+            "billed_amount": 95.0
+          },
+          {
+            "encounter_id": 70029,
+            "appointment_id": 80046,
+            "diagnosis_code": "I10",
+            "duration_min": 60,
+            "billed_amount": 310.0
+          },
+          {
+            "encounter_id": 70030,
+            "appointment_id": null,
+            "diagnosis_code": "Z02.89",
+            "duration_min": 10,
+            "billed_amount": 60.0
+          }
         ]
       },
       "queries": [
-        { "label": "Never borrowed", "sql": "SELECT t.tool, t.kind\nFROM tools t\nLEFT JOIN loans l ON l.tool_id = t.tool_id\nWHERE l.loan IS NULL" },
-        { "label": "Days out by kind", "sql": "SELECT t.kind, SUM(l.days) AS days_out\nFROM tools t\nJOIN loans l ON l.tool_id = t.tool_id\nGROUP BY t.kind\nORDER BY days_out DESC" }
+        {
+          "label": "Appointments and no-shows per provider",
+          "sql": "SELECT pr.provider_name,\n       pr.specialty,\n       COUNT(a.appointment_id) AS appointments\nFROM providers pr\nLEFT JOIN appointments a ON a.provider_id = pr.provider_id\nGROUP BY pr.provider_id, pr.provider_name, pr.specialty\nORDER BY appointments DESC;"
+        },
+        {
+          "label": "Patients with no appointments",
+          "sql": "SELECT p.patient_id, p.full_name, p.insurer, p.registered_on\nFROM patients p\nLEFT JOIN appointments a ON a.patient_id = p.patient_id\nWHERE a.appointment_id IS NULL\nORDER BY p.patient_id;"
+        },
+        {
+          "label": "Appointments linked to missing patient records",
+          "sql": "SELECT a.appointment_id, a.patient_id, a.appointment_date, a.status\nFROM patients p\nRIGHT JOIN appointments a ON a.patient_id = p.patient_id\nWHERE p.patient_id IS NULL\nORDER BY a.appointment_id;"
+        },
+        {
+          "label": "Billed revenue by insurer",
+          "sql": "SELECT COALESCE(p.insurer, 'Unknown') AS insurer,\n       COUNT(e.encounter_id) AS encounters,\n       ROUND(SUM(e.billed_amount), 2) AS billed,\n       ROUND(AVG(e.duration_min), 1) AS avg_minutes\nFROM encounters e\nLEFT JOIN appointments a ON a.appointment_id = e.appointment_id\nLEFT JOIN patients p ON p.patient_id = a.patient_id\nGROUP BY insurer\nORDER BY billed DESC, insurer;"
+        },
+        {
+          "label": "Encounters and appointments (FULL OUTER JOIN)",
+          "sql": "SELECT a.appointment_id, a.status, e.encounter_id, e.diagnosis_code, e.billed_amount\nFROM appointments a\nFULL OUTER JOIN encounters e ON e.appointment_id = a.appointment_id\nWHERE a.status = 'completed' OR a.appointment_id IS NULL\nORDER BY COALESCE(a.appointment_id, e.appointment_id)\nLIMIT 25;"
+        },
+        {
+          "label": "Patients without a primary provider (self join on providers)",
+          "sql": "SELECT p.patient_id, p.full_name, pr.provider_name AS primary_provider\nFROM patients p\nLEFT JOIN providers pr ON pr.provider_id = p.primary_provider_id\nORDER BY pr.provider_name IS NOT NULL, p.patient_id;"
+        }
       ]
     },
     {
-      "id": "plants",
-      "name": "Plant care",
-      "left": "plants",
-      "right": "waterings",
-      "leftKey": "id",
-      "rightKey": "plant_id",
+      "id": "hr",
+      "name": "HR Employees & Payroll",
+      "description": "Employees, departments, reporting lines and monthly payroll for a mid-size company.",
+      "left": "employees",
+      "right": "payroll",
+      "leftKey": "employee_id",
+      "rightKey": "employee_id",
       "tables": {
-        "plants": [
-          { "id": 1, "plant": "Fern", "room": "Bathroom" },
-          { "id": 2, "plant": "Monstera", "room": "Living room" },
-          { "id": 3, "plant": "Cactus", "room": "Desk" },
-          { "id": 4, "plant": "Basil", "room": "Kitchen" }
+        "departments": [
+          {
+            "department_id": 10,
+            "department_name": "Engineering",
+            "location": "Austin",
+            "cost_center": "CC-100"
+          },
+          {
+            "department_id": 20,
+            "department_name": "Sales",
+            "location": "Chicago",
+            "cost_center": "CC-200"
+          },
+          {
+            "department_id": 30,
+            "department_name": "Finance",
+            "location": "New York",
+            "cost_center": "CC-300"
+          },
+          {
+            "department_id": 40,
+            "department_name": "People Operations",
+            "location": "Austin",
+            "cost_center": "CC-400"
+          },
+          {
+            "department_id": 50,
+            "department_name": "Customer Success",
+            "location": "Remote",
+            "cost_center": "CC-500"
+          },
+          {
+            "department_id": 60,
+            "department_name": "Legal",
+            "location": "New York",
+            "cost_center": "CC-600"
+          }
         ],
-        "waterings": [
-          { "day": "Mon", "plant_id": 1, "ml": 250 },
-          { "day": "Tue", "plant_id": 4, "ml": 150 },
-          { "day": "Wed", "plant_id": 1, "ml": 250 },
-          { "day": "Thu", "plant_id": 2, "ml": 400 },
-          { "day": "Fri", "plant_id": 4, "ml": 150 },
-          { "day": "Sat", "plant_id": 1, "ml": 200 },
-          { "day": "Sun", "plant_id": 7, "ml": 300 }
+        "employees": [
+          {
+            "employee_id": 1001,
+            "full_name": "Ava Carter",
+            "department_id": 10,
+            "job_title": "Software Engineer",
+            "manager_id": null,
+            "hire_date": "2015-01-01",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1002,
+            "full_name": "Aria Costa",
+            "department_id": 10,
+            "job_title": "Senior Software Engineer",
+            "manager_id": 1001,
+            "hire_date": "2016-02-05",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1003,
+            "full_name": "Cole Patel",
+            "department_id": 10,
+            "job_title": "Engineering Manager",
+            "manager_id": 1001,
+            "hire_date": "2017-03-09",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1004,
+            "full_name": "Lucas Ivanov",
+            "department_id": 20,
+            "job_title": "Account Executive",
+            "manager_id": null,
+            "hire_date": "2018-04-13",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1005,
+            "full_name": "Finn Kim",
+            "department_id": 20,
+            "job_title": "Sales Manager",
+            "manager_id": 1004,
+            "hire_date": "2019-05-17",
+            "employment_type": "Contractor",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1006,
+            "full_name": "Ethan Lopez",
+            "department_id": 30,
+            "job_title": "Payroll Specialist",
+            "manager_id": null,
+            "hire_date": "2020-06-21",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1007,
+            "full_name": "Jack Rossi",
+            "department_id": 40,
+            "job_title": "HR Generalist",
+            "manager_id": 1006,
+            "hire_date": "2021-07-25",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1008,
+            "full_name": "Mason Olsen",
+            "department_id": 50,
+            "job_title": "Support Specialist",
+            "manager_id": 1004,
+            "hire_date": "2022-08-02",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1009,
+            "full_name": "Eli Novak",
+            "department_id": 50,
+            "job_title": "Customer Success Manager",
+            "manager_id": 1004,
+            "hire_date": "2023-09-06",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1010,
+            "full_name": "Emma Quinn",
+            "department_id": 10,
+            "job_title": "Senior Software Engineer",
+            "manager_id": 1001,
+            "hire_date": "2024-10-10",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1011,
+            "full_name": "Owen Okafor",
+            "department_id": 20,
+            "job_title": "Sales Manager",
+            "manager_id": 1004,
+            "hire_date": "2025-11-14",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1012,
+            "full_name": "Liam Sato",
+            "department_id": 30,
+            "job_title": "Payroll Specialist",
+            "manager_id": 1006,
+            "hire_date": "2015-12-18",
+            "employment_type": "Full-time",
+            "status": "Terminated"
+          },
+          {
+            "employee_id": 1013,
+            "full_name": "Leo Berg",
+            "department_id": 10,
+            "job_title": "Software Engineer",
+            "manager_id": 1001,
+            "hire_date": "2016-01-22",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1014,
+            "full_name": "Hazel Nguyen",
+            "department_id": 10,
+            "job_title": "Senior Software Engineer",
+            "manager_id": 1001,
+            "hire_date": "2017-02-26",
+            "employment_type": "Contractor",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1015,
+            "full_name": "Isla Dubois",
+            "department_id": 10,
+            "job_title": "Engineering Manager",
+            "manager_id": 1001,
+            "hire_date": "2018-03-03",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1016,
+            "full_name": "Iris Garcia",
+            "department_id": 20,
+            "job_title": "Account Executive",
+            "manager_id": 1004,
+            "hire_date": "2019-04-07",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1017,
+            "full_name": "Mia Khan",
+            "department_id": 20,
+            "job_title": "Sales Manager",
+            "manager_id": 1004,
+            "hire_date": "2020-05-11",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1018,
+            "full_name": "Luna Muller",
+            "department_id": 30,
+            "job_title": "Payroll Specialist",
+            "manager_id": 1006,
+            "hire_date": "2021-06-15",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1019,
+            "full_name": "Sofia Meyer",
+            "department_id": 40,
+            "job_title": "HR Generalist",
+            "manager_id": 1006,
+            "hire_date": "2022-07-19",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1020,
+            "full_name": "Ruby Silva",
+            "department_id": 50,
+            "job_title": "Support Specialist",
+            "manager_id": 1004,
+            "hire_date": "2023-08-23",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1021,
+            "full_name": "Olivia Park",
+            "department_id": 50,
+            "job_title": "Customer Success Manager",
+            "manager_id": 1004,
+            "hire_date": "2024-09-27",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1022,
+            "full_name": "Zoe Haddad",
+            "department_id": 10,
+            "job_title": "Senior Software Engineer",
+            "manager_id": 1001,
+            "hire_date": "2025-10-04",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1023,
+            "full_name": "Noah Reed",
+            "department_id": 20,
+            "job_title": "Sales Manager",
+            "manager_id": 1004,
+            "hire_date": "2015-11-08",
+            "employment_type": "Contractor",
+            "status": "Terminated"
+          },
+          {
+            "employee_id": 1024,
+            "full_name": "Nora Tanaka",
+            "department_id": 30,
+            "job_title": "Payroll Specialist",
+            "manager_id": 1006,
+            "hire_date": "2016-12-12",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1025,
+            "full_name": "Ava Carter",
+            "department_id": 10,
+            "job_title": "Software Engineer",
+            "manager_id": 1001,
+            "hire_date": "2017-01-16",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1026,
+            "full_name": "Aria Costa",
+            "department_id": 10,
+            "job_title": "Senior Software Engineer",
+            "manager_id": 1001,
+            "hire_date": "2018-02-20",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1027,
+            "full_name": "Cole Patel",
+            "department_id": 10,
+            "job_title": "Engineering Manager",
+            "manager_id": 1001,
+            "hire_date": "2019-03-24",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1028,
+            "full_name": "Lucas Ivanov",
+            "department_id": 90,
+            "job_title": "Analyst",
+            "manager_id": 1001,
+            "hire_date": "2020-04-01",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1029,
+            "full_name": "Finn Kim",
+            "department_id": 20,
+            "job_title": "Sales Manager",
+            "manager_id": 1004,
+            "hire_date": "2021-05-05",
+            "employment_type": "Full-time",
+            "status": "Active"
+          },
+          {
+            "employee_id": 1030,
+            "full_name": "Ethan Lopez",
+            "department_id": 30,
+            "job_title": "Payroll Specialist",
+            "manager_id": 1006,
+            "hire_date": "2022-06-09",
+            "employment_type": "Full-time",
+            "status": "Active"
+          }
+        ],
+        "payroll": [
+          {
+            "payroll_id": 30001,
+            "employee_id": 1001,
+            "pay_period": "2026-07",
+            "gross_pay": 9200.0,
+            "tax_withheld": 2208.0,
+            "benefits": 420.0,
+            "net_pay": 6572.0
+          },
+          {
+            "payroll_id": 30002,
+            "employee_id": 1001,
+            "pay_period": "2026-08",
+            "gross_pay": 9200.0,
+            "tax_withheld": 2208.0,
+            "benefits": 420.0,
+            "net_pay": 6572.0
+          },
+          {
+            "payroll_id": 30003,
+            "employee_id": 1001,
+            "pay_period": "2026-09",
+            "gross_pay": 9200.0,
+            "tax_withheld": 2208.0,
+            "benefits": 420.0,
+            "net_pay": 6572.0
+          },
+          {
+            "payroll_id": 30004,
+            "employee_id": 1002,
+            "pay_period": "2026-07",
+            "gross_pay": 11850.0,
+            "tax_withheld": 2844.0,
+            "benefits": 420.0,
+            "net_pay": 8586.0
+          },
+          {
+            "payroll_id": 30005,
+            "employee_id": 1002,
+            "pay_period": "2026-08",
+            "gross_pay": 11850.0,
+            "tax_withheld": 2844.0,
+            "benefits": 420.0,
+            "net_pay": 8586.0
+          },
+          {
+            "payroll_id": 30006,
+            "employee_id": 1002,
+            "pay_period": "2026-09",
+            "gross_pay": 11850.0,
+            "tax_withheld": 2844.0,
+            "benefits": 420.0,
+            "net_pay": 8586.0
+          },
+          {
+            "payroll_id": 30007,
+            "employee_id": 1003,
+            "pay_period": "2026-07",
+            "gross_pay": 14600.0,
+            "tax_withheld": 3504.0,
+            "benefits": 420.0,
+            "net_pay": 10676.0
+          },
+          {
+            "payroll_id": 30008,
+            "employee_id": 1003,
+            "pay_period": "2026-08",
+            "gross_pay": 14600.0,
+            "tax_withheld": 3504.0,
+            "benefits": 420.0,
+            "net_pay": 10676.0
+          },
+          {
+            "payroll_id": 30009,
+            "employee_id": 1003,
+            "pay_period": "2026-09",
+            "gross_pay": 14600.0,
+            "tax_withheld": 3504.0,
+            "benefits": 420.0,
+            "net_pay": 10676.0
+          },
+          {
+            "payroll_id": 30010,
+            "employee_id": 1004,
+            "pay_period": "2026-07",
+            "gross_pay": 7350.0,
+            "tax_withheld": 1764.0,
+            "benefits": 420.0,
+            "net_pay": 5166.0
+          },
+          {
+            "payroll_id": 30011,
+            "employee_id": 1004,
+            "pay_period": "2026-08",
+            "gross_pay": 7350.0,
+            "tax_withheld": 1764.0,
+            "benefits": 420.0,
+            "net_pay": 5166.0
+          },
+          {
+            "payroll_id": 30012,
+            "employee_id": 1004,
+            "pay_period": "2026-09",
+            "gross_pay": 7350.0,
+            "tax_withheld": 1764.0,
+            "benefits": 420.0,
+            "net_pay": 5166.0
+          },
+          {
+            "payroll_id": 30013,
+            "employee_id": 1006,
+            "pay_period": "2026-07",
+            "gross_pay": 5650.0,
+            "tax_withheld": 1356.0,
+            "benefits": 420.0,
+            "net_pay": 3874.0
+          },
+          {
+            "payroll_id": 30014,
+            "employee_id": 1006,
+            "pay_period": "2026-08",
+            "gross_pay": 5650.0,
+            "tax_withheld": 1356.0,
+            "benefits": 420.0,
+            "net_pay": 3874.0
+          },
+          {
+            "payroll_id": 30015,
+            "employee_id": 1006,
+            "pay_period": "2026-09",
+            "gross_pay": 5650.0,
+            "tax_withheld": 1356.0,
+            "benefits": 420.0,
+            "net_pay": 3874.0
+          },
+          {
+            "payroll_id": 30016,
+            "employee_id": 1007,
+            "pay_period": "2026-07",
+            "gross_pay": 5900.0,
+            "tax_withheld": 1416.0,
+            "benefits": 420.0,
+            "net_pay": 4064.0
+          },
+          {
+            "payroll_id": 30017,
+            "employee_id": 1007,
+            "pay_period": "2026-08",
+            "gross_pay": 5900.0,
+            "tax_withheld": 1416.0,
+            "benefits": 420.0,
+            "net_pay": 4064.0
+          },
+          {
+            "payroll_id": 30018,
+            "employee_id": 1007,
+            "pay_period": "2026-09",
+            "gross_pay": 5900.0,
+            "tax_withheld": 1416.0,
+            "benefits": 420.0,
+            "net_pay": 4064.0
+          },
+          {
+            "payroll_id": 30019,
+            "employee_id": 1008,
+            "pay_period": "2026-07",
+            "gross_pay": 4700.0,
+            "tax_withheld": 1128.0,
+            "benefits": 420.0,
+            "net_pay": 3152.0
+          },
+          {
+            "payroll_id": 30020,
+            "employee_id": 1008,
+            "pay_period": "2026-08",
+            "gross_pay": 4700.0,
+            "tax_withheld": 1128.0,
+            "benefits": 420.0,
+            "net_pay": 3152.0
+          },
+          {
+            "payroll_id": 30021,
+            "employee_id": 1008,
+            "pay_period": "2026-09",
+            "gross_pay": 4700.0,
+            "tax_withheld": 1128.0,
+            "benefits": 420.0,
+            "net_pay": 3152.0
+          },
+          {
+            "payroll_id": 30022,
+            "employee_id": 1009,
+            "pay_period": "2026-07",
+            "gross_pay": 6950.0,
+            "tax_withheld": 1668.0,
+            "benefits": 420.0,
+            "net_pay": 4862.0
+          },
+          {
+            "payroll_id": 30023,
+            "employee_id": 1009,
+            "pay_period": "2026-08",
+            "gross_pay": 6950.0,
+            "tax_withheld": 1668.0,
+            "benefits": 420.0,
+            "net_pay": 4862.0
+          },
+          {
+            "payroll_id": 30024,
+            "employee_id": 1009,
+            "pay_period": "2026-09",
+            "gross_pay": 6950.0,
+            "tax_withheld": 1668.0,
+            "benefits": 420.0,
+            "net_pay": 4862.0
+          },
+          {
+            "payroll_id": 30025,
+            "employee_id": 1010,
+            "pay_period": "2026-07",
+            "gross_pay": 11900.0,
+            "tax_withheld": 2856.0,
+            "benefits": 420.0,
+            "net_pay": 8624.0
+          },
+          {
+            "payroll_id": 30026,
+            "employee_id": 1010,
+            "pay_period": "2026-08",
+            "gross_pay": 11900.0,
+            "tax_withheld": 2856.0,
+            "benefits": 420.0,
+            "net_pay": 8624.0
+          },
+          {
+            "payroll_id": 30027,
+            "employee_id": 1010,
+            "pay_period": "2026-09",
+            "gross_pay": 11900.0,
+            "tax_withheld": 2856.0,
+            "benefits": 420.0,
+            "net_pay": 8624.0
+          },
+          {
+            "payroll_id": 30028,
+            "employee_id": 1011,
+            "pay_period": "2026-07",
+            "gross_pay": 10650.0,
+            "tax_withheld": 2556.0,
+            "benefits": 420.0,
+            "net_pay": 7674.0
+          },
+          {
+            "payroll_id": 30029,
+            "employee_id": 1011,
+            "pay_period": "2026-08",
+            "gross_pay": 10650.0,
+            "tax_withheld": 2556.0,
+            "benefits": 420.0,
+            "net_pay": 7674.0
+          },
+          {
+            "payroll_id": 30030,
+            "employee_id": 1011,
+            "pay_period": "2026-09",
+            "gross_pay": 10650.0,
+            "tax_withheld": 2556.0,
+            "benefits": 420.0,
+            "net_pay": 7674.0
+          },
+          {
+            "payroll_id": 30031,
+            "employee_id": 1013,
+            "pay_period": "2026-07",
+            "gross_pay": 9450.0,
+            "tax_withheld": 2268.0,
+            "benefits": 420.0,
+            "net_pay": 6762.0
+          },
+          {
+            "payroll_id": 30032,
+            "employee_id": 1013,
+            "pay_period": "2026-08",
+            "gross_pay": 9450.0,
+            "tax_withheld": 2268.0,
+            "benefits": 420.0,
+            "net_pay": 6762.0
+          },
+          {
+            "payroll_id": 30033,
+            "employee_id": 1013,
+            "pay_period": "2026-09",
+            "gross_pay": 9450.0,
+            "tax_withheld": 2268.0,
+            "benefits": 420.0,
+            "net_pay": 6762.0
+          },
+          {
+            "payroll_id": 30034,
+            "employee_id": 1015,
+            "pay_period": "2026-07",
+            "gross_pay": 14500.0,
+            "tax_withheld": 3480.0,
+            "benefits": 420.0,
+            "net_pay": 10600.0
+          },
+          {
+            "payroll_id": 30035,
+            "employee_id": 1015,
+            "pay_period": "2026-08",
+            "gross_pay": 14500.0,
+            "tax_withheld": 3480.0,
+            "benefits": 420.0,
+            "net_pay": 10600.0
+          },
+          {
+            "payroll_id": 30036,
+            "employee_id": 1015,
+            "pay_period": "2026-09",
+            "gross_pay": 14500.0,
+            "tax_withheld": 3480.0,
+            "benefits": 420.0,
+            "net_pay": 10600.0
+          },
+          {
+            "payroll_id": 30037,
+            "employee_id": 1016,
+            "pay_period": "2026-07",
+            "gross_pay": 7250.0,
+            "tax_withheld": 1740.0,
+            "benefits": 420.0,
+            "net_pay": 5090.0
+          },
+          {
+            "payroll_id": 30038,
+            "employee_id": 1016,
+            "pay_period": "2026-08",
+            "gross_pay": 7250.0,
+            "tax_withheld": 1740.0,
+            "benefits": 420.0,
+            "net_pay": 5090.0
+          },
+          {
+            "payroll_id": 30039,
+            "employee_id": 1016,
+            "pay_period": "2026-09",
+            "gross_pay": 7250.0,
+            "tax_withheld": 1740.0,
+            "benefits": 420.0,
+            "net_pay": 5090.0
+          },
+          {
+            "payroll_id": 30040,
+            "employee_id": 1017,
+            "pay_period": "2026-07",
+            "gross_pay": 10600.0,
+            "tax_withheld": 2544.0,
+            "benefits": 420.0,
+            "net_pay": 7636.0
+          },
+          {
+            "payroll_id": 30041,
+            "employee_id": 1017,
+            "pay_period": "2026-08",
+            "gross_pay": 10600.0,
+            "tax_withheld": 2544.0,
+            "benefits": 420.0,
+            "net_pay": 7636.0
+          },
+          {
+            "payroll_id": 30042,
+            "employee_id": 1017,
+            "pay_period": "2026-09",
+            "gross_pay": 10600.0,
+            "tax_withheld": 2544.0,
+            "benefits": 420.0,
+            "net_pay": 7636.0
+          },
+          {
+            "payroll_id": 30043,
+            "employee_id": 1018,
+            "pay_period": "2026-07",
+            "gross_pay": 5550.0,
+            "tax_withheld": 1332.0,
+            "benefits": 420.0,
+            "net_pay": 3798.0
+          },
+          {
+            "payroll_id": 30044,
+            "employee_id": 1018,
+            "pay_period": "2026-08",
+            "gross_pay": 5550.0,
+            "tax_withheld": 1332.0,
+            "benefits": 420.0,
+            "net_pay": 3798.0
+          },
+          {
+            "payroll_id": 30045,
+            "employee_id": 1018,
+            "pay_period": "2026-09",
+            "gross_pay": 5550.0,
+            "tax_withheld": 1332.0,
+            "benefits": 420.0,
+            "net_pay": 3798.0
+          },
+          {
+            "payroll_id": 30046,
+            "employee_id": 1019,
+            "pay_period": "2026-07",
+            "gross_pay": 5800.0,
+            "tax_withheld": 1392.0,
+            "benefits": 420.0,
+            "net_pay": 3988.0
+          },
+          {
+            "payroll_id": 30047,
+            "employee_id": 1019,
+            "pay_period": "2026-08",
+            "gross_pay": 5800.0,
+            "tax_withheld": 1392.0,
+            "benefits": 420.0,
+            "net_pay": 3988.0
+          },
+          {
+            "payroll_id": 30048,
+            "employee_id": 1019,
+            "pay_period": "2026-09",
+            "gross_pay": 5800.0,
+            "tax_withheld": 1392.0,
+            "benefits": 420.0,
+            "net_pay": 3988.0
+          },
+          {
+            "payroll_id": 30049,
+            "employee_id": 1020,
+            "pay_period": "2026-07",
+            "gross_pay": 4950.0,
+            "tax_withheld": 1188.0,
+            "benefits": 420.0,
+            "net_pay": 3342.0
+          },
+          {
+            "payroll_id": 30050,
+            "employee_id": 1020,
+            "pay_period": "2026-08",
+            "gross_pay": 4950.0,
+            "tax_withheld": 1188.0,
+            "benefits": 420.0,
+            "net_pay": 3342.0
+          },
+          {
+            "payroll_id": 30051,
+            "employee_id": 1020,
+            "pay_period": "2026-09",
+            "gross_pay": 4950.0,
+            "tax_withheld": 1188.0,
+            "benefits": 420.0,
+            "net_pay": 3342.0
+          },
+          {
+            "payroll_id": 30052,
+            "employee_id": 1021,
+            "pay_period": "2026-07",
+            "gross_pay": 7200.0,
+            "tax_withheld": 1728.0,
+            "benefits": 420.0,
+            "net_pay": 5052.0
+          },
+          {
+            "payroll_id": 30053,
+            "employee_id": 1021,
+            "pay_period": "2026-08",
+            "gross_pay": 7200.0,
+            "tax_withheld": 1728.0,
+            "benefits": 420.0,
+            "net_pay": 5052.0
+          },
+          {
+            "payroll_id": 30054,
+            "employee_id": 1021,
+            "pay_period": "2026-09",
+            "gross_pay": 7200.0,
+            "tax_withheld": 1728.0,
+            "benefits": 420.0,
+            "net_pay": 5052.0
+          },
+          {
+            "payroll_id": 30055,
+            "employee_id": 1022,
+            "pay_period": "2026-07",
+            "gross_pay": 11800.0,
+            "tax_withheld": 2832.0,
+            "benefits": 420.0,
+            "net_pay": 8548.0
+          },
+          {
+            "payroll_id": 30056,
+            "employee_id": 1022,
+            "pay_period": "2026-08",
+            "gross_pay": 11800.0,
+            "tax_withheld": 2832.0,
+            "benefits": 420.0,
+            "net_pay": 8548.0
+          },
+          {
+            "payroll_id": 30057,
+            "employee_id": 1022,
+            "pay_period": "2026-09",
+            "gross_pay": 11800.0,
+            "tax_withheld": 2832.0,
+            "benefits": 420.0,
+            "net_pay": 8548.0
+          },
+          {
+            "payroll_id": 30058,
+            "employee_id": 1024,
+            "pay_period": "2026-07",
+            "gross_pay": 5500.0,
+            "tax_withheld": 1320.0,
+            "benefits": 420.0,
+            "net_pay": 3760.0
+          },
+          {
+            "payroll_id": 30059,
+            "employee_id": 1024,
+            "pay_period": "2026-08",
+            "gross_pay": 5500.0,
+            "tax_withheld": 1320.0,
+            "benefits": 420.0,
+            "net_pay": 3760.0
+          },
+          {
+            "payroll_id": 30060,
+            "employee_id": 1024,
+            "pay_period": "2026-09",
+            "gross_pay": 5500.0,
+            "tax_withheld": 1320.0,
+            "benefits": 420.0,
+            "net_pay": 3760.0
+          },
+          {
+            "payroll_id": 30061,
+            "employee_id": 1025,
+            "pay_period": "2026-07",
+            "gross_pay": 9350.0,
+            "tax_withheld": 2244.0,
+            "benefits": 420.0,
+            "net_pay": 6686.0
+          },
+          {
+            "payroll_id": 30062,
+            "employee_id": 1025,
+            "pay_period": "2026-08",
+            "gross_pay": 9350.0,
+            "tax_withheld": 2244.0,
+            "benefits": 420.0,
+            "net_pay": 6686.0
+          },
+          {
+            "payroll_id": 30063,
+            "employee_id": 1025,
+            "pay_period": "2026-09",
+            "gross_pay": 9350.0,
+            "tax_withheld": 2244.0,
+            "benefits": 420.0,
+            "net_pay": 6686.0
+          },
+          {
+            "payroll_id": 30064,
+            "employee_id": 1026,
+            "pay_period": "2026-07",
+            "gross_pay": 12000.0,
+            "tax_withheld": 2880.0,
+            "benefits": 420.0,
+            "net_pay": 8700.0
+          },
+          {
+            "payroll_id": 30065,
+            "employee_id": 1026,
+            "pay_period": "2026-08",
+            "gross_pay": 12000.0,
+            "tax_withheld": 2880.0,
+            "benefits": 420.0,
+            "net_pay": 8700.0
+          },
+          {
+            "payroll_id": 30066,
+            "employee_id": 1026,
+            "pay_period": "2026-09",
+            "gross_pay": 12000.0,
+            "tax_withheld": 2880.0,
+            "benefits": 420.0,
+            "net_pay": 8700.0
+          },
+          {
+            "payroll_id": 30067,
+            "employee_id": 1027,
+            "pay_period": "2026-07",
+            "gross_pay": 14750.0,
+            "tax_withheld": 3540.0,
+            "benefits": 420.0,
+            "net_pay": 10790.0
+          },
+          {
+            "payroll_id": 30068,
+            "employee_id": 1027,
+            "pay_period": "2026-08",
+            "gross_pay": 14750.0,
+            "tax_withheld": 3540.0,
+            "benefits": 420.0,
+            "net_pay": 10790.0
+          },
+          {
+            "payroll_id": 30069,
+            "employee_id": 1027,
+            "pay_period": "2026-09",
+            "gross_pay": 14750.0,
+            "tax_withheld": 3540.0,
+            "benefits": 420.0,
+            "net_pay": 10790.0
+          },
+          {
+            "payroll_id": 30070,
+            "employee_id": 1028,
+            "pay_period": "2026-07",
+            "gross_pay": 6300.0,
+            "tax_withheld": 1512.0,
+            "benefits": 420.0,
+            "net_pay": 4368.0
+          },
+          {
+            "payroll_id": 30071,
+            "employee_id": 1028,
+            "pay_period": "2026-08",
+            "gross_pay": 6300.0,
+            "tax_withheld": 1512.0,
+            "benefits": 420.0,
+            "net_pay": 4368.0
+          },
+          {
+            "payroll_id": 30072,
+            "employee_id": 1028,
+            "pay_period": "2026-09",
+            "gross_pay": 6300.0,
+            "tax_withheld": 1512.0,
+            "benefits": 420.0,
+            "net_pay": 4368.0
+          },
+          {
+            "payroll_id": 30073,
+            "employee_id": 1029,
+            "pay_period": "2026-07",
+            "gross_pay": 10500.0,
+            "tax_withheld": 2520.0,
+            "benefits": 420.0,
+            "net_pay": 7560.0
+          },
+          {
+            "payroll_id": 30074,
+            "employee_id": 1029,
+            "pay_period": "2026-08",
+            "gross_pay": 10500.0,
+            "tax_withheld": 2520.0,
+            "benefits": 420.0,
+            "net_pay": 7560.0
+          },
+          {
+            "payroll_id": 30075,
+            "employee_id": 1029,
+            "pay_period": "2026-09",
+            "gross_pay": 10500.0,
+            "tax_withheld": 2520.0,
+            "benefits": 420.0,
+            "net_pay": 7560.0
+          },
+          {
+            "payroll_id": 30076,
+            "employee_id": 1030,
+            "pay_period": "2026-07",
+            "gross_pay": 5450.0,
+            "tax_withheld": 1308.0,
+            "benefits": 420.0,
+            "net_pay": 3722.0
+          },
+          {
+            "payroll_id": 30077,
+            "employee_id": 1030,
+            "pay_period": "2026-08",
+            "gross_pay": 5450.0,
+            "tax_withheld": 1308.0,
+            "benefits": 420.0,
+            "net_pay": 3722.0
+          },
+          {
+            "payroll_id": 30078,
+            "employee_id": 1030,
+            "pay_period": "2026-09",
+            "gross_pay": 5450.0,
+            "tax_withheld": 1308.0,
+            "benefits": 420.0,
+            "net_pay": 3722.0
+          },
+          {
+            "payroll_id": 30079,
+            "employee_id": 1099,
+            "pay_period": "2026-07",
+            "gross_pay": 6100.0,
+            "tax_withheld": 1464.0,
+            "benefits": 420.0,
+            "net_pay": 4216.0
+          },
+          {
+            "payroll_id": 30080,
+            "employee_id": 1005,
+            "pay_period": "2026-09",
+            "gross_pay": 8400.0,
+            "tax_withheld": 0.0,
+            "benefits": 0.0,
+            "net_pay": 8400.0
+          }
         ]
       },
       "queries": [
-        { "label": "Water per plant", "sql": "SELECT p.plant, COUNT(w.day) AS times, SUM(w.ml) AS total_ml\nFROM plants p\nLEFT JOIN waterings w ON w.plant_id = p.id\nGROUP BY p.plant\nORDER BY total_ml DESC" },
-        { "label": "Watered more than once", "sql": "SELECT p.plant, COUNT(*) AS times\nFROM plants p\nJOIN waterings w ON w.plant_id = p.id\nGROUP BY p.plant\nHAVING COUNT(*) > 1" }
-      ]
-    },
-    {
-      "id": "trains",
-      "name": "Train board",
-      "left": "stations",
-      "right": "departures",
-      "leftKey": "code",
-      "rightKey": "to_code",
-      "tables": {
-        "stations": [
-          { "code": "ALD", "station": "Alder Bay", "platforms": 4 },
-          { "code": "BRK", "station": "Brookfield", "platforms": 2 },
-          { "code": "CNM", "station": "Cinnamon Hill", "platforms": 6 },
-          { "code": "DUN", "station": "Dunmore", "platforms": 3 }
-        ],
-        "departures": [
-          { "train": "R10", "leaves": "08:05", "to_code": "BRK" },
-          { "train": "R12", "leaves": "08:20", "to_code": "CNM" },
-          { "train": "R14", "leaves": "08:40", "to_code": "BRK" },
-          { "train": "X30", "leaves": "09:00", "to_code": "ZZZ" },
-          { "train": "R18", "leaves": "09:15", "to_code": "ALD" },
-          { "train": "X44", "leaves": "09:30", "to_code": null }
-        ]
-      },
-      "queries": [
-        { "label": "The full board", "sql": "SELECT d.leaves, d.train, COALESCE(s.station, 'Check desk') AS destination\nFROM stations s\nRIGHT JOIN departures d ON d.to_code = s.code\nORDER BY d.leaves" },
-        { "label": "Trains per station", "sql": "SELECT s.station, COUNT(d.train) AS trains\nFROM stations s\nLEFT JOIN departures d ON d.to_code = s.code\nGROUP BY s.station\nORDER BY trains DESC, s.station" }
+        {
+          "label": "Payroll cost by department (Q3)",
+          "sql": "SELECT COALESCE(d.department_name, 'Unassigned') AS department,\n       COUNT(DISTINCT e.employee_id) AS employees,\n       ROUND(SUM(p.gross_pay), 2) AS gross_pay,\n       ROUND(SUM(p.net_pay), 2) AS net_pay\nFROM payroll p\nLEFT JOIN employees e ON e.employee_id = p.employee_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY department\nORDER BY gross_pay DESC;"
+        },
+        {
+          "label": "Employees with no payroll records",
+          "sql": "SELECT e.employee_id, e.full_name, e.employment_type, e.status\nFROM employees e\nLEFT JOIN payroll p ON p.employee_id = e.employee_id\nWHERE p.payroll_id IS NULL\nORDER BY e.employee_id;"
+        },
+        {
+          "label": "Payroll rows for missing employees",
+          "sql": "SELECT p.payroll_id, p.employee_id, p.pay_period, p.gross_pay\nFROM employees e\nRIGHT JOIN payroll p ON p.employee_id = e.employee_id\nWHERE e.employee_id IS NULL;"
+        },
+        {
+          "label": "Reporting lines (SELF JOIN)",
+          "sql": "SELECT e.full_name AS employee,\n       e.job_title,\n       COALESCE(m.full_name, '(no manager)') AS manager\nFROM employees e\nLEFT JOIN employees m ON m.employee_id = e.manager_id\nWHERE e.status = 'Active'\nORDER BY manager, employee;"
+        },
+        {
+          "label": "Departments and employees (FULL OUTER JOIN)",
+          "sql": "SELECT d.department_id, d.department_name, e.employee_id, e.full_name\nFROM departments d\nFULL OUTER JOIN employees e ON e.department_id = d.department_id\nWHERE d.department_id IS NULL OR e.employee_id IS NULL OR d.department_id = 60\nORDER BY d.department_id, e.employee_id;"
+        },
+        {
+          "label": "Headcount and average salary by department",
+          "sql": "SELECT d.department_name,\n       COUNT(e.employee_id) AS headcount,\n       ROUND(AVG(p.gross_pay) * 12, 0) AS avg_annual_salary\nFROM departments d\nLEFT JOIN employees e ON e.department_id = d.department_id AND e.status = 'Active'\nLEFT JOIN payroll p ON p.employee_id = e.employee_id AND p.pay_period = '2026-09'\nGROUP BY d.department_id, d.department_name\nORDER BY headcount DESC;"
+        }
       ]
     }
   ]

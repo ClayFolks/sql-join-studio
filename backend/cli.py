@@ -2,7 +2,7 @@
 # Made by Farbod Yekta.
 """Run SQL on the sample tables from the terminal. Standard library only.
 
-  python3 backend/cli.py "SELECT * FROM plants"
+  python3 backend/cli.py "SELECT * FROM products"
   python3 backend/cli.py --file sql/queries.sql
 """
 import argparse

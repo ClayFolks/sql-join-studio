@@ -3,7 +3,7 @@
     "name": "SQL Join Studio",
     "slug": "sql-join-studio",
     "version": "1.0.0",
-    "description": "SQL visual join lab: run INNER, LEFT, RIGHT and FULL joins on sample JSON data and see which rows match, pad with NULL or drop. Made by Farbod Yekta.",
+    "description": "Professional SQLite workspace for joins, diagnostics and query plans on enterprise sample data. Made by Farbod Yekta.",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
