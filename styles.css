@@ -334,7 +334,7 @@ dialog.modal label.check { display: flex; align-items: center; gap: 6px; }
   .views { order: 3; width: 100%; height: 36px; border-top: 1px solid var(--line); overflow-x: auto; }
   .views button { flex: 1 0 auto; justify-content: center; padding: 0 10px; }
   .top-actions { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
-  .toolbar { overflow-x: auto; flex-wrap: nowrap; }
+  .toolbar { overflow-x: visible; flex-wrap: wrap; }
   .result-tabs { overflow-x: auto; }
   .top-actions { gap: 6px; }
   .dataset-pick span { display: none; }
