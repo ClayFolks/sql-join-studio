@@ -1,7 +1,7 @@
 // Made by Farbod Yekta.
 // App shell is served from cache and refreshed in the background, so the app opens offline.
 const PREFIX = "sql-join-studio-";
-const VERSION = PREFIX + "v2-pro";
+const VERSION = PREFIX + "v3-pro-links";
 const SHELL = [
   "./",
   "index.html",

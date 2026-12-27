@@ -138,7 +138,7 @@
     '.cfp-btn-ghost{background:transparent;border-color:rgba(148,163,184,.4);color:inherit}',
     '.cfp-overlay{position:fixed;inset:0;background:rgba(2,6,23,.66);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2147483000}',
     '.cfp-overlay[hidden]{display:none}',
-    '.cfp-modal{width:100%;max-width:440px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,.25);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:22px;font:400 14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;position:relative}',
+    '.cfp-modal{width:100%;max-width:440px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,.25);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:22px;max-height:calc(100vh - 32px);overflow-y:auto;font:400 14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;position:relative}',
     '.cfp-modal h2{margin:0 0 4px;font-size:20px;color:#f8fafc}',
     '.cfp-modal p{margin:.35em 0}',
     '.cfp-brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:700}',
@@ -178,6 +178,10 @@
     injectCss(doc);
     var freeLabel = opts.freeLabel || 'Free Tier · ~25% features';
     var buyAll = opts.buyAllUrl || 'https://payhip.com/b/DQT94';
+    var buyApp = opts.buyAppUrl || 'https://payhip.com/b/FvCoX'; // $4.99 SQL Join Studio Pro license on Payhip
+    var buyKofi = opts.buyKofiUrl || 'https://ko-fi.com/s/dd2a431f08'; // $4.99 SQL Join Studio Pro license on Ko-fi
+    var buyBundle = opts.buyBundleUrl || 'https://payhip.com/b/kYZSI'; // $24.99 ClayFolks Bundle 3 (9 Pro apps & kits)
+    var buyBundleKofi = opts.buyBundleKofiUrl || 'https://ko-fi.com/s/345e9e7b12'; // $24.99 ClayFolks Bundle 3 on Ko-fi
     var lastFocus = null;
 
     var badge = doc.createElement('button');
@@ -196,7 +200,11 @@
         '<h2 id="' + titleId + '">Unlock Pro · ' + esc(ctl.app.name) + '</h2>' +
         '<p class="cfp-status" data-cfp="status"></p>' +
         '<div class="cfp-plans">' +
-          '<a class="cfp-plan cfp-best" data-cfp="buy-all" target="_blank" rel="noopener noreferrer" href="' + esc(buyAll) + '"><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
+          '<a class="cfp-plan cfp-best" data-cfp="buy-app" target="_blank" rel="noopener noreferrer" href="' + esc(buyApp) + '"><strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license · Payhip</span></a>' +
+          '<a class="cfp-plan cfp-best" data-cfp="buy-kofi" target="_blank" rel="noopener noreferrer" href="' + esc(buyKofi) + '"><strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license · Ko-fi</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-bundle" target="_blank" rel="noopener noreferrer" href="' + esc(buyBundle) + '"><strong>$24.99</strong><span>Bundle 3 · 9 Pro apps &amp; kits · Payhip</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-bundle-kofi" target="_blank" rel="noopener noreferrer" href="' + esc(buyBundleKofi) + '"><strong>$24.99</strong><span>Bundle 3 · 9 Pro apps &amp; kits · Ko-fi</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-all" target="_blank" rel="noopener noreferrer" href="' + esc(buyAll) + '"><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
         '</div>' +
         '<form data-cfp="form" novalidate>' +
           '<label for="cfp-key-' + ctl.app.slug + '">License key</label>' +
@@ -222,7 +230,7 @@
       badge.setAttribute('aria-label', s.unlocked ? 'Pro Unlocked. Open license details' : freeLabel + '. Unlock Pro');
       q('[data-cfp="status"]').textContent = s.unlocked
         ? (s.via === 'all' ? 'Pro is unlocked with your All-Access Pass.' : 'Pro is unlocked for ' + ctl.app.name + '.')
-        : 'Enter the license key from your All-Access Pass download. An All-Access Pass key unlocks every ClayFolks app.';
+        : 'Enter the license key from your purchase. A Bundle 3 or All-Access Pass key also unlocks Pro here.';
       return s;
     }
 
@@ -381,6 +389,10 @@
     "slug": "sql-join-studio",
     "code": "SJS",
     "appName": "SQL Join Studio",
+    "buyAppUrl": "https://payhip.com/b/FvCoX",
+    "buyKofiUrl": "https://ko-fi.com/s/dd2a431f08",
+    "buyBundleUrl": "https://payhip.com/b/kYZSI",
+    "buyBundleKofiUrl": "https://ko-fi.com/s/345e9e7b12",
     "buyAllUrl": "https://payhip.com/b/DQT94"
 };
   root.ClayFolksProConfig = CONFIG;
