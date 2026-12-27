@@ -1,12 +1,16 @@
 // Made by Farbod Yekta.
 import React, { useCallback, useEffect, useState } from "react";
-import { Linking, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import License from "./license-core";
 
 const APP = "sql-join-studio";
 const KEY = "clayfolks_pro_" + APP;
 const ALL_ACCESS = "https://payhip.com/b/DQT94";
+const PRO_PAYHIP = "https://payhip.com/b/FvCoX";
+const PRO_KOFI = "https://ko-fi.com/s/dd2a431f08";
+const BUNDLE_3 = "https://payhip.com/b/kYZSI";
+const BUNDLE_3_KOFI = "https://ko-fi.com/s/345e9e7b12";
 
 export interface Pro {
   unlocked: boolean;
@@ -46,9 +50,26 @@ export function usePro(): Pro {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={() => setVisible(false)}>
       <View style={s.shade}>
         <View style={s.sheet} accessibilityViewIsModal>
+          <ScrollView keyboardShouldPersistTaps="handled">
           <Text style={s.title}>{unlocked ? "Pro is unlocked" : "Unlock Pro"}</Text>
           {!unlocked && (
             <>
+              <Pressable accessibilityRole="link" style={[s.plan, s.planBest]} onPress={() => Linking.openURL(PRO_PAYHIP)}>
+                <Text style={s.price}>$4.99</Text>
+                <Text style={s.text}>SQL Join Studio Pro license · Payhip</Text>
+              </Pressable>
+              <Pressable accessibilityRole="link" style={[s.plan, s.planBest]} onPress={() => Linking.openURL(PRO_KOFI)}>
+                <Text style={s.price}>$4.99</Text>
+                <Text style={s.text}>SQL Join Studio Pro license · Ko-fi</Text>
+              </Pressable>
+              <Pressable accessibilityRole="link" style={s.plan} onPress={() => Linking.openURL(BUNDLE_3)}>
+                <Text style={s.price}>$24.99</Text>
+                <Text style={s.text}>Bundle 3 · 9 Pro apps & kits · Payhip</Text>
+              </Pressable>
+              <Pressable accessibilityRole="link" style={s.plan} onPress={() => Linking.openURL(BUNDLE_3_KOFI)}>
+                <Text style={s.price}>$24.99</Text>
+                <Text style={s.text}>Bundle 3 · 9 Pro apps & kits · Ko-fi</Text>
+              </Pressable>
               <Pressable accessibilityRole="link" style={s.plan} onPress={() => Linking.openURL(ALL_ACCESS)}>
                 <Text style={s.price}>$29.99</Text>
                 <Text style={s.text}>All-Access Pass for every ClayFolks app</Text>
@@ -62,6 +83,7 @@ export function usePro(): Pro {
             <Pressable accessibilityRole="button" style={[s.button, s.main]} onPress={unlocked ? lock : activate}><Text style={s.mainText}>{unlocked ? "Clear license" : "Activate"}</Text></Pressable>
             <Pressable accessibilityRole="button" style={s.button} onPress={() => setVisible(false)}><Text style={s.buttonText}>Close</Text></Pressable>
           </View>
+          </ScrollView>
         </View>
       </View>
     </Modal>
@@ -71,8 +93,9 @@ export function usePro(): Pro {
 
 const s = StyleSheet.create({
   shade: { flex: 1, backgroundColor: "rgba(10,14,28,0.65)", justifyContent: "center", padding: 20 },
-  sheet: { backgroundColor: "#fff", borderRadius: 12, padding: 20, width: "100%", maxWidth: 440, alignSelf: "center" },
+  sheet: { maxHeight: "92%", backgroundColor: "#fff", borderRadius: 12, padding: 20, width: "100%", maxWidth: 440, alignSelf: "center" },
   title: { fontSize: 23, fontWeight: "800", color: "#211d3f", marginBottom: 12 },
+  planBest: { borderWidth: 3 },
   plan: { borderWidth: 2, borderColor: "#211d3f", borderRadius: 8, padding: 14, marginBottom: 16 },
   price: { fontSize: 22, fontWeight: "800", color: "#211d3f" },
   text: { fontSize: 16, color: "#1f2937", marginBottom: 4 },

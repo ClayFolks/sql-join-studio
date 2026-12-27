@@ -106,6 +106,9 @@ tests/    engine, API and SQLite comparison tests
 
 The free preview includes the E-Commerce dataset, the SQL editor, the schema explorer and the table browser. Pro unlocks the other three datasets, CSV and JSON import, CSV, JSON, Markdown and SQL INSERT export, unlimited saved workspaces, query plans, and join diagnostics with row lineage.
 
+- [SQL Join Studio Pro Unlock, $4.99 on Payhip](https://payhip.com/b/FvCoX)
+- [SQL Join Studio Pro Unlock, $4.99 on Ko-fi](https://ko-fi.com/s/dd2a431f08)
+- [ClayFolks Bundle 3 — 9 Pro Apps & Kits, $24.99 on Payhip](https://payhip.com/b/kYZSI) or [$24.99 on Ko-fi](https://ko-fi.com/s/345e9e7b12): includes SQL Join Studio Pro
 - [$29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94): unlocks Pro here and in the other ClayFolks Pro apps
 
 To activate, click **Unlock Pro** in the app and paste your license key. The key is checked on your device.
